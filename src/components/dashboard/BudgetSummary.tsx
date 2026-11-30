@@ -12,19 +12,19 @@ export function BudgetSummary({ budget, expenses }: { budget: number; expenses: 
 
   return (
     <Link href="/expenses" className="block">
-      <div className="grid grid-cols-2 gap-3 mb-3">
-        <Card className="p-4">
-          <p className="text-xs font-medium text-text-secondary mb-1">Đã thanh toán</p>
-          <p className="text-lg font-semibold tabular-nums">{formatCurrencyCompact(paid)}</p>
-        </Card>
-        <Card className="p-4">
-          <p className="text-xs font-medium text-text-secondary mb-1">Ngân sách còn lại</p>
-          <p className="text-lg font-semibold tabular-nums text-success">
-            {formatCurrencyCompact(remaining)}
-          </p>
-        </Card>
-      </div>
       <Card className="p-4">
+        <div className="grid grid-cols-2 gap-3 mb-3">
+          <div>
+            <p className="text-xs font-medium text-text-secondary mb-1">Đã thanh toán</p>
+            <p className="text-lg font-semibold tabular-nums">{formatCurrencyCompact(paid)}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-text-secondary mb-1">Ngân sách còn lại</p>
+            <p className="text-lg font-semibold tabular-nums text-success">
+              {formatCurrencyCompact(remaining)}
+            </p>
+          </div>
+        </div>
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-medium text-text-secondary">
             Tổng ngân sách {formatCurrencyCompact(budget)}

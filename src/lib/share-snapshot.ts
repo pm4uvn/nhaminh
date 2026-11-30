@@ -32,7 +32,18 @@ const STATUS_LABEL: Record<string, string> = {
   done: "Hoàn thành",
 };
 
-export function buildShareSnapshot(state: AppState): ShareSnapshot {
+type ShareSnapshotInput = Omit<
+  AppState,
+  | "wbsProject"
+  | "wbsLocations"
+  | "wbsTasks"
+  | "wbsTaskDependencies"
+  | "wbsTaskChecklists"
+  | "wbsTaskMaterials"
+  | "wbsTaskExclusions"
+>;
+
+export function buildShareSnapshot(state: ShareSnapshotInput): ShareSnapshot {
   const { homeProfile, stages, expenses, journal } = state;
   const budget = homeProfile?.budget ?? 0;
   const estimate = estimateCompletion(stages, homeProfile?.startDate);

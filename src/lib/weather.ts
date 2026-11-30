@@ -134,6 +134,38 @@ export async function reverseGeocode(lat: number, lng: number): Promise<string |
   }
 }
 
+/**
+ * Lấy tên khu vực (phường/quận + tỉnh/thành) để dùng làm bộ lọc — dùng các
+ * trường địa chỉ có cấu trúc (addressdetails=1) thay vì cắt chuỗi địa chỉ
+ * đầy đủ, để không nhầm mã bưu chính/số nhà thành tên khu vực. Ghép thêm
+ * tỉnh/thành phố phía sau để phân biệt các phường/quận trùng tên ở nơi
+ * khác nhau (vd "Phường Tam Bình, Thành phố Hồ Chí Minh").
+ */
+export async function reverseGeocodeRegion(lat: number, lng: number): Promise<string | undefined> {
+  try {
+    const params = new URLSearchParams({
+      format: "jsonv2",
+      lat: lat.toFixed(6),
+      lon: lng.toFixed(6),
+      addressdetails: "1",
+    });
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?${params.toString()}`, {
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return undefined;
+    const json = await res.json();
+    const addr = json.address ?? {};
+    const ward = addr.suburb || addr.city_district || addr.county;
+    const province = addr.city || addr.town || addr.state;
+    const parts = [ward, province].filter(
+      (p): p is string => typeof p === "string" && p.length > 0
+    );
+    return parts.length > 0 ? Array.from(new Set(parts)).join(", ") : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function rainAdvisory(daily: WeatherDay[]): string | null {
   const upcoming = daily.slice(0, 3);
   const maxProb = Math.max(0, ...upcoming.map((d) => d.precipitationProbability));

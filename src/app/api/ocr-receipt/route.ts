@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, getClientKey } from "@/lib/rate-limit";
-import { callGeminiWithFallback, extractGeminiText } from "@/lib/gemini-client";
+import { callGeminiWithFallback, extractGeminiText, TEXT_MODEL_FALLBACK_CHAIN } from "@/lib/gemini-client";
+import { buildModelChain } from "@/lib/gemini-models";
 
 const MAX_IMAGE_BASE64_LENGTH = 6_000_000; // ~4.5MB ảnh gốc, đủ cho ảnh chụp hóa đơn
 const RATE_LIMIT = 10; // lượt / cửa sổ — ảnh tốn chi phí hơn câu hỏi text
@@ -25,7 +26,7 @@ function extractJson(text: string): { amount: number | null; description: string
 }
 
 export async function POST(req: NextRequest) {
-  const rate = checkRateLimit(getClientKey(req), RATE_LIMIT, RATE_WINDOW_MS);
+  const rate = checkRateLimit(`ocr-receipt:${getClientKey(req)}`, RATE_LIMIT, RATE_WINDOW_MS);
   if (!rate.allowed) {
     return NextResponse.json(
       {
@@ -36,7 +37,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: { imageBase64?: string; mimeType?: string; apiKey?: string };
+  let body: { imageBase64?: string; mimeType?: string; apiKey?: string; model?: string };
   try {
     body = await req.json();
   } catch {
@@ -64,22 +65,26 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const result = await callGeminiWithFallback(apiKey, {
-      contents: [
-        {
-          role: "user",
-          parts: [
-            { text: PROMPT },
-            { inline_data: { mime_type: mimeType, data: imageBase64 } },
-          ],
+    const result = await callGeminiWithFallback(
+      apiKey,
+      {
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: PROMPT },
+              { inline_data: { mime_type: mimeType, data: imageBase64 } },
+            ],
+          },
+        ],
+        generationConfig: {
+          temperature: 0.1,
+          maxOutputTokens: 200,
+          responseMimeType: "application/json",
         },
-      ],
-      generationConfig: {
-        temperature: 0.1,
-        maxOutputTokens: 200,
-        responseMimeType: "application/json",
       },
-    });
+      buildModelChain(body.model, TEXT_MODEL_FALLBACK_CHAIN)
+    );
 
     if (!result.ok) {
       console.error("OCR Gemini error:", result.status, result.errorText);

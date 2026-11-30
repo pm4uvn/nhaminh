@@ -10,7 +10,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { useAppStore } from "@/lib/store";
 import { Expense } from "@/lib/types";
 import { notify } from "@/lib/toast";
-import { Paperclip, Pencil, Trash2 } from "lucide-react";
+import { Landmark, Paperclip, Pencil, Trash2 } from "lucide-react";
 
 export function ExpenseDetailSheet({
   expense,
@@ -22,11 +22,13 @@ export function ExpenseDetailSheet({
   onEdit: (expense: Expense) => void;
 }) {
   const deleteExpense = useAppStore((s) => s.deleteExpense);
+  const bankAccounts = useAppStore((s) => s.bankAccounts);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   if (!expense) return null;
   const meta = expenseCategoryMeta(expense.category);
   const Icon = meta.icon;
+  const bankAccount = bankAccounts.find((a) => a.id === expense.bankAccountId);
 
   return (
     <>
@@ -38,7 +40,10 @@ export function ExpenseDetailSheet({
             </div>
             <div className="min-w-0">
               <p className="font-semibold text-[16px] truncate">{expense.description}</p>
-              <Badge tone="primary">{meta.label}</Badge>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <Badge tone="primary">{meta.label}</Badge>
+                {expense.sepayTransactionId && <Badge tone="success">Đồng bộ từ SePay</Badge>}
+              </div>
             </div>
           </div>
 
@@ -58,6 +63,15 @@ export function ExpenseDetailSheet({
                 <span className="font-medium flex items-center gap-1.5">
                   <Paperclip size={14} />
                   {expense.attachmentName}
+                </span>
+              </div>
+            )}
+            {bankAccount && (
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-text-secondary">Chi từ tài khoản</span>
+                <span className="font-medium flex items-center gap-1.5">
+                  <Landmark size={14} />
+                  {bankAccount.bankName} · {bankAccount.accountNumber}
                 </span>
               </div>
             )}

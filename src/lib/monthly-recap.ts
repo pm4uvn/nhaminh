@@ -19,7 +19,23 @@ function monthKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 }
 
-export function buildMonthlyRecap(state: AppState, reference: Date = new Date()): MonthlyRecap {
+/** Chỉ cần các field dùng thật bên dưới — không ép mọi nơi gọi phải truyền
+ * thêm dữ liệu WBS (tính năng khác, không liên quan tóm tắt tháng). */
+type MonthlyRecapInput = Omit<
+  AppState,
+  | "wbsProject"
+  | "wbsLocations"
+  | "wbsTasks"
+  | "wbsTaskDependencies"
+  | "wbsTaskChecklists"
+  | "wbsTaskMaterials"
+  | "wbsTaskExclusions"
+>;
+
+export function buildMonthlyRecap(
+  state: MonthlyRecapInput,
+  reference: Date = new Date()
+): MonthlyRecap {
   const { stages, expenses, journal } = state;
   const key = monthKey(reference);
 

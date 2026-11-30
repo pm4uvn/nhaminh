@@ -12,10 +12,12 @@ import { EvidenceDetailSheet } from "@/components/evidence/EvidenceDetailSheet";
 import { useAppStore } from "@/lib/store";
 import { CHECKPOINT_META, CHECKPOINT_ORDER } from "@/lib/checkpoints";
 import { CheckpointType, EvidenceRecord } from "@/lib/types";
+import { floorRoomLabel } from "@/lib/room-plan";
 import { cn } from "@/lib/utils";
 
 export default function EvidencePage() {
   const rooms = useAppStore((s) => s.rooms);
+  const floors = useAppStore((s) => s.floors);
   const evidenceRecords = useAppStore((s) => s.evidenceRecords);
 
   const [query, setQuery] = useState("");
@@ -102,10 +104,16 @@ export default function EvidencePage() {
             const room = rooms.find((r) => r.id === roomId);
             return (
               <Card key={roomId} className="p-4">
-                <p className="text-sm font-semibold mb-1">{room?.name ?? "Chưa gắn phòng"}</p>
+                <p className="text-sm font-semibold mb-1">{floorRoomLabel(room, floors)}</p>
                 <div className="divide-y divide-border">
                   {records.map((r) => (
-                    <EvidenceCard key={r.id} record={r} room={room} onClick={() => setDetailId(r.id)} />
+                    <EvidenceCard
+                      key={r.id}
+                      record={r}
+                      room={room}
+                      floors={floors}
+                      onClick={() => setDetailId(r.id)}
+                    />
                   ))}
                 </div>
               </Card>
@@ -115,7 +123,12 @@ export default function EvidencePage() {
       </div>
 
       <EvidenceFormSheet open={formOpen} onClose={() => setFormOpen(false)} />
-      <EvidenceDetailSheet record={detail} room={detailRoom} onClose={() => setDetailId(null)} />
+      <EvidenceDetailSheet
+        record={detail}
+        room={detailRoom}
+        floors={floors}
+        onClose={() => setDetailId(null)}
+      />
     </div>
   );
 }

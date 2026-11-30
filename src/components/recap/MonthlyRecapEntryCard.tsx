@@ -3,11 +3,12 @@
 import { useMemo, useState } from "react";
 import { Sparkles, ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { ShortcutTile } from "@/components/dashboard/ShortcutTile";
 import { useAppStore } from "@/lib/store";
 import { buildMonthlyRecap } from "@/lib/monthly-recap";
 import { MonthlyRecapStory } from "./MonthlyRecapStory";
 
-export function MonthlyRecapEntryCard() {
+export function MonthlyRecapEntryCard({ variant = "card" }: { variant?: "card" | "tile" }) {
   const homeProfile = useAppStore((s) => s.homeProfile);
   const stages = useAppStore((s) => s.stages);
   const expenses = useAppStore((s) => s.expenses);
@@ -16,8 +17,12 @@ export function MonthlyRecapEntryCard() {
   const materials = useAppStore((s) => s.materials);
   const tasks = useAppStore((s) => s.tasks);
   const contacts = useAppStore((s) => s.contacts);
+  const contractRecords = useAppStore((s) => s.contractRecords);
   const rooms = useAppStore((s) => s.rooms);
   const evidenceRecords = useAppStore((s) => s.evidenceRecords);
+  const floors = useAppStore((s) => s.floors);
+  const projectCharter = useAppStore((s) => s.projectCharter);
+  const bankAccounts = useAppStore((s) => s.bankAccounts);
   const onboardingDone = useAppStore((s) => s.onboardingDone);
 
   const [open, setOpen] = useState(false);
@@ -34,8 +39,12 @@ export function MonthlyRecapEntryCard() {
         materials,
         tasks,
         contacts,
+        contractRecords,
         rooms,
+        floors,
         evidenceRecords,
+        projectCharter,
+        bankAccounts,
       }),
     [
       onboardingDone,
@@ -47,10 +56,28 @@ export function MonthlyRecapEntryCard() {
       materials,
       tasks,
       contacts,
+      contractRecords,
       rooms,
+      floors,
       evidenceRecords,
+      projectCharter,
+      bankAccounts,
     ]
   );
+
+  if (variant === "tile") {
+    return (
+      <>
+        <ShortcutTile
+          onClick={() => setOpen(true)}
+          icon={Sparkles}
+          label="Xem lại tháng"
+          tone="bg-terracotta/15 text-terracotta"
+        />
+        <MonthlyRecapStory open={open} onClose={() => setOpen(false)} recap={recap} />
+      </>
+    );
+  }
 
   return (
     <>

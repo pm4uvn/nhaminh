@@ -1,0 +1,150 @@
+[
+  {
+    "example_id": "single_storey",
+    "building_type": "single_storey",
+    "selected_phases": [
+      "00",
+      "01",
+      "02",
+      "04"
+    ],
+    "flags": [
+      "new_structure",
+      "concrete_roof"
+    ],
+    "floors": [
+      {
+        "key": "ground",
+        "name": "Tầng trệt",
+        "rooms": [
+          {
+            "key": "wc1",
+            "type": "bathroom"
+          },
+          {
+            "key": "kitchen1",
+            "type": "kitchen"
+          }
+        ]
+      }
+    ],
+    "zones": [
+      {
+        "key": "roof",
+        "type": "roof"
+      }
+    ],
+    "expected": {
+      "absent_tasks": [
+        "Thi công cọc móng",
+        "Thi công tầng hầm"
+      ],
+      "task_counts": {
+        "Chống thấm WC": 1
+      }
+    }
+  },
+  {
+    "example_id": "townhouse",
+    "building_type": "townhouse",
+    "selected_phases": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04"
+    ],
+    "flags": [
+      "new_structure",
+      "pile_foundation",
+      "stairs",
+      "concrete_roof",
+      "permit_required"
+    ],
+    "floors": [
+      {
+        "key": "ground",
+        "rooms": [
+          {
+            "key": "wc1",
+            "type": "bathroom"
+          },
+          {
+            "key": "kitchen1",
+            "type": "kitchen"
+          }
+        ]
+      },
+      {
+        "key": "floor1",
+        "rooms": [
+          {
+            "key": "wc2",
+            "type": "bathroom"
+          },
+          {
+            "key": "bed1",
+            "type": "bedroom"
+          }
+        ]
+      },
+      {
+        "key": "floor2",
+        "rooms": [
+          {
+            "key": "bed2",
+            "type": "bedroom"
+          }
+        ]
+      }
+    ],
+    "zones": [
+      {
+        "key": "roof",
+        "type": "roof"
+      }
+    ],
+    "expected": {
+      "task_counts": {
+        "Chống thấm WC": 2,
+        "Giấy phép xây dựng": 1,
+        "Tủ bếp dưới": 1
+      }
+    }
+  },
+  {
+    "example_id": "apartment",
+    "building_type": "apartment",
+    "selected_phases": [
+      "02",
+      "03",
+      "04"
+    ],
+    "flags": [],
+    "floors": [
+      {
+        "key": "apartment",
+        "rooms": [
+          {
+            "key": "wc1",
+            "type": "bathroom"
+          },
+          {
+            "key": "kitchen1",
+            "type": "kitchen"
+          }
+        ]
+      }
+    ],
+    "zones": [],
+    "expected": {
+      "absent_phases": [
+        "01"
+      ],
+      "absent_tasks": [
+        "Thi công cọc móng",
+        "Đổ bê tông dầm sàn"
+      ]
+    }
+  }
+]

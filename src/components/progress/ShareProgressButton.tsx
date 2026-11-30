@@ -15,8 +15,12 @@ export function ShareProgressButton() {
   const materials = useAppStore((s) => s.materials);
   const tasks = useAppStore((s) => s.tasks);
   const contacts = useAppStore((s) => s.contacts);
+  const contractRecords = useAppStore((s) => s.contractRecords);
   const rooms = useAppStore((s) => s.rooms);
   const evidenceRecords = useAppStore((s) => s.evidenceRecords);
+  const floors = useAppStore((s) => s.floors);
+  const projectCharter = useAppStore((s) => s.projectCharter);
+  const bankAccounts = useAppStore((s) => s.bankAccounts);
   const onboardingDone = useAppStore((s) => s.onboardingDone);
 
   const [busy, setBusy] = useState(false);
@@ -35,8 +39,12 @@ export function ShareProgressButton() {
         materials,
         tasks,
         contacts,
+        contractRecords,
         rooms,
+        floors,
         evidenceRecords,
+        projectCharter,
+        bankAccounts,
       });
       const encoded = encodeShareSnapshot(snapshot);
       const url = `${window.location.origin}/share/${encoded}`;

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { EXPENSE_CATEGORIES } from "@/lib/meta";
 import { useAppStore } from "@/lib/store";
 import { useGeminiKeyStore } from "@/lib/gemini-key-store";
+import { useGeminiModelStore } from "@/lib/gemini-model-store";
 import { Expense, ExpenseCategory } from "@/lib/types";
 import { todayISO } from "@/lib/format";
 import { notify } from "@/lib/toast";
@@ -18,20 +19,27 @@ export function ExpenseFormSheet({
   open,
   onClose,
   editing,
+  defaultChangeOrder,
 }: {
   open: boolean;
   onClose: () => void;
   editing?: Expense;
+  /** Mặc định bật sẵn cờ "phát sinh" khi mở form từ nút "+ Chi phí phát sinh" */
+  defaultChangeOrder?: boolean;
 }) {
   const addExpense = useAppStore((s) => s.addExpense);
   const updateExpense = useAppStore((s) => s.updateExpense);
+  const bankAccounts = useAppStore((s) => s.bankAccounts);
   const geminiApiKey = useGeminiKeyStore((s) => s.apiKey);
+  const geminiModel = useGeminiModelStore((s) => s.selectedModel);
 
   const [amount, setAmount] = useState(0);
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState<ExpenseCategory>("khac");
   const [date, setDate] = useState(todayISO());
   const [attachmentName, setAttachmentName] = useState<string | undefined>();
+  const [bankAccountId, setBankAccountId] = useState<string | undefined>();
+  const [isChangeOrder, setIsChangeOrder] = useState(false);
   const [scanning, setScanning] = useState(false);
 
   useEffect(() => {
@@ -42,8 +50,10 @@ export function ExpenseFormSheet({
       setCategory(editing?.category ?? "khac");
       setDate(editing?.date ?? todayISO());
       setAttachmentName(editing?.attachmentName);
+      setBankAccountId(editing?.bankAccountId);
+      setIsChangeOrder(editing?.isChangeOrder ?? defaultChangeOrder ?? false);
     }
-  }, [open, editing]);
+  }, [open, editing, defaultChangeOrder]);
 
   const canSave = amount > 0 && description.trim().length > 0;
 
@@ -61,7 +71,12 @@ export function ExpenseFormSheet({
       const res = await fetch("/api/ocr-receipt", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ imageBase64: base64, mimeType: file.type, apiKey: geminiApiKey }),
+        body: JSON.stringify({
+          imageBase64: base64,
+          mimeType: file.type,
+          apiKey: geminiApiKey,
+          model: geminiModel,
+        }),
       });
       const data = await res.json();
       if (data.ok && typeof data.amount === "number") {
@@ -83,10 +98,18 @@ export function ExpenseFormSheet({
   const handleSave = () => {
     if (!canSave) return;
     if (editing) {
-      updateExpense(editing.id, { amount, description, category, date, attachmentName });
+      updateExpense(editing.id, {
+        amount,
+        description,
+        category,
+        date,
+        attachmentName,
+        bankAccountId,
+        isChangeOrder,
+      });
       notify.success("Đã cập nhật khoản chi");
     } else {
-      addExpense({ amount, description, category, date, attachmentName });
+      addExpense({ amount, description, category, date, attachmentName, bankAccountId, isChangeOrder });
       notify.success("Đã lưu khoản chi mới");
     }
     onClose();
@@ -135,10 +158,38 @@ export function ExpenseFormSheet({
           </div>
         </div>
 
+        <label className="flex items-center gap-2.5 rounded-xl border border-border bg-surface px-3.5 py-3 text-sm">
+          <input
+            type="checkbox"
+            checked={isChangeOrder}
+            onChange={(e) => setIsChangeOrder(e.target.checked)}
+            className="h-4 w-4 rounded accent-primary"
+          />
+          Đây là chi phí phát sinh ngoài dự toán
+        </label>
+
         <div>
           <FieldLabel optional>Ngày chi</FieldLabel>
           <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
         </div>
+
+        {bankAccounts.length > 0 && (
+          <div>
+            <FieldLabel optional>Chi từ tài khoản</FieldLabel>
+            <select
+              value={bankAccountId ?? ""}
+              onChange={(e) => setBankAccountId(e.target.value || undefined)}
+              className="w-full h-12 rounded-2xl bg-surface-2 border border-border px-4 text-[15px] focus:outline-none focus:ring-2 focus:ring-primary/40"
+            >
+              <option value="">Không chọn</option>
+              {bankAccounts.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.bankName} · {a.accountNumber}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <div>
           <FieldLabel optional>Đính kèm hóa đơn</FieldLabel>

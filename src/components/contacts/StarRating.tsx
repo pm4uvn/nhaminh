@@ -17,16 +17,29 @@ export function StarRating({
     <div className={cn("flex items-center gap-0.5", className)}>
       {[1, 2, 3, 4, 5].map((n) => {
         const filled = n <= Math.round(rating);
+        const star = <Star size={size} className={filled ? "fill-warning text-warning" : "text-border"} />;
+
+        // Chỉ dùng <button> khi thật sự cần tương tác (có onChange) — nơi
+        // CHỈ HIỂN THỊ (vd trong ContactCard) thường đã nằm sẵn trong 1
+        // <button> khác của card cha, lồng <button> trong <button> là HTML
+        // không hợp lệ và gây lỗi hydration ("cannot be a descendant of").
+        if (!interactive) {
+          return (
+            <span key={n} aria-hidden="true">
+              {star}
+            </span>
+          );
+        }
+
         return (
           <button
             key={n}
             type="button"
-            disabled={!interactive}
             onClick={() => onChange?.(n)}
-            aria-label={interactive ? `${n} sao` : undefined}
-            className={interactive ? "cursor-pointer" : "pointer-events-none"}
+            aria-label={`${n} sao`}
+            className="cursor-pointer"
           >
-            <Star size={size} className={filled ? "fill-warning text-warning" : "text-border"} />
+            {star}
           </button>
         );
       })}

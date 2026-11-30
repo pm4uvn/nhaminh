@@ -10,25 +10,36 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { ExpenseListItem } from "@/components/expense/ExpenseListItem";
 import { ExpenseFormSheet } from "@/components/expense/ExpenseFormSheet";
 import { ExpenseDetailSheet } from "@/components/expense/ExpenseDetailSheet";
+import { CategoryBudgetDashboard } from "@/components/expense/CategoryBudgetDashboard";
+import { MonthlyExpenseChart } from "@/components/expense/MonthlyExpenseChart";
 import { BudgetPaceBanner } from "@/components/dashboard/BudgetPaceBanner";
+import { CashflowForecastSheet } from "@/components/expense/CashflowForecastSheet";
 import { useAppStore } from "@/lib/store";
 import { formatCurrency } from "@/lib/format";
 import { budgetUtilization, remainingBudget, totalPaid } from "@/lib/calculations";
+import { unpaidInstallments } from "@/lib/cashflow-forecast";
 import { EXPENSE_CATEGORIES } from "@/lib/meta";
 import { Expense, ExpenseCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { Wallet } from "lucide-react";
+import { TrendingUp, Wallet } from "lucide-react";
 
 export default function ExpensesPage() {
   const homeProfile = useAppStore((s) => s.homeProfile);
   const expenses = useAppStore((s) => s.expenses);
   const stages = useAppStore((s) => s.stages);
+  const contractRecords = useAppStore((s) => s.contractRecords);
 
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<ExpenseCategory | "all">("all");
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Expense | undefined>(undefined);
   const [detail, setDetail] = useState<Expense | null>(null);
+  const [forecastOpen, setForecastOpen] = useState(false);
+
+  const forecastTotal = useMemo(
+    () => unpaidInstallments(contractRecords).reduce((sum, i) => sum + i.amount, 0),
+    [contractRecords]
+  );
 
   const budget = homeProfile?.budget ?? 0;
   const paid = totalPaid(expenses);
@@ -67,7 +78,28 @@ export default function ExpensesPage() {
           <ProgressBar value={utilization} barClassName={utilization >= 90 ? "bg-warning" : "bg-primary"} />
         </Card>
 
+        <CategoryBudgetDashboard />
+
+        <MonthlyExpenseChart />
+
         <BudgetPaceBanner stages={stages} budget={budget} expenses={expenses} />
+
+        {forecastTotal > 0 && (
+          <button
+            onClick={() => setForecastOpen(true)}
+            className="w-full flex items-center gap-3 bg-primary-light rounded-2xl p-4 text-left"
+          >
+            <div className="h-11 w-11 rounded-2xl bg-surface text-primary-dark flex items-center justify-center shrink-0">
+              <TrendingUp size={20} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-[15px] text-primary-dark">Dự báo chi phí sắp tới</p>
+              <p className="text-xs text-primary-dark/70 truncate">
+                {formatCurrency(forecastTotal)} từ các đợt thanh toán chưa trả
+              </p>
+            </div>
+          </button>
+        )}
 
         <Button className="w-full" size="lg" onClick={() => { setEditing(undefined); setFormOpen(true); }}>
           <Plus size={18} /> Thêm khoản chi
@@ -83,7 +115,7 @@ export default function ExpensesPage() {
           />
         </div>
 
-        <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 pb-1">
+        <div className="flex flex-wrap gap-2">
           <FilterChip
             active={categoryFilter === "all"}
             label="Tất cả"
@@ -129,6 +161,12 @@ export default function ExpensesPage() {
           setEditing(e);
           setFormOpen(true);
         }}
+      />
+      <CashflowForecastSheet
+        open={forecastOpen}
+        onClose={() => setForecastOpen(false)}
+        contractRecords={contractRecords}
+        stages={stages}
       />
     </div>
   );

@@ -7,11 +7,18 @@ import { Banknote, Camera, AlertTriangle, ListTodo, X } from "lucide-react";
 import { ExpenseFormSheet } from "@/components/expense/ExpenseFormSheet";
 import { JournalFormSheet } from "@/components/journal/JournalFormSheet";
 import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
+import { useCollaborationStore } from "@/lib/collaboration-store";
 
 type Action = "expense" | "photo" | "issue" | "task" | null;
 
 export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [action, setAction] = useState<Action>(null);
+  const activeAs = useCollaborationStore((s) => s.activeAs);
+  // Thầu (collaborator) chỉ được tự ghi Nhật ký — ẩn "Chi tiền"/"Thêm việc"
+  // (không có quyền ghi bảng expenses/tasks, chặn ở RLS), và chỉ hiện "Chụp
+  // ảnh"/"Ghi sự cố" khi hạng mục 'journal' thực sự được chủ nhà bật.
+  const isCollaborator = !!activeAs;
+  const canJournal = !isCollaborator || activeAs.sections.includes("journal");
 
   const openAction = (a: Action) => {
     onClose();
@@ -51,26 +58,34 @@ export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () =>
                   </button>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <QuickOption
-                    icon={Banknote}
-                    label="Chi tiền"
-                    onClick={() => openAction("expense")}
-                  />
-                  <QuickOption
-                    icon={Camera}
-                    label="Chụp ảnh"
-                    onClick={() => openAction("photo")}
-                  />
-                  <QuickOption
-                    icon={AlertTriangle}
-                    label="Ghi sự cố"
-                    onClick={() => openAction("issue")}
-                  />
-                  <QuickOption
-                    icon={ListTodo}
-                    label="Thêm việc"
-                    onClick={() => openAction("task")}
-                  />
+                  {!isCollaborator && (
+                    <QuickOption
+                      icon={Banknote}
+                      label="Chi tiền"
+                      onClick={() => openAction("expense")}
+                    />
+                  )}
+                  {canJournal && (
+                    <QuickOption
+                      icon={Camera}
+                      label="Chụp ảnh"
+                      onClick={() => openAction("photo")}
+                    />
+                  )}
+                  {canJournal && (
+                    <QuickOption
+                      icon={AlertTriangle}
+                      label="Ghi sự cố"
+                      onClick={() => openAction("issue")}
+                    />
+                  )}
+                  {!isCollaborator && (
+                    <QuickOption
+                      icon={ListTodo}
+                      label="Thêm việc"
+                      onClick={() => openAction("task")}
+                    />
+                  )}
                 </div>
               </motion.div>
             </div>

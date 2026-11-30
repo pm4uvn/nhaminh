@@ -8,11 +8,27 @@ import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useAppStore } from "@/lib/store";
 import { formatCurrency, formatDate } from "@/lib/format";
-import { notify } from "@/lib/toast";
-import { RotateCcw, Home, Info, BookOpenText, ChevronRight, MapPin } from "lucide-react";
+import {
+  RotateCcw,
+  Home,
+  Info,
+  BookOpenText,
+  ChevronRight,
+  MapPin,
+  ScrollText,
+  Landmark,
+  Building2,
+} from "lucide-react";
 import { GlossaryListSheet } from "@/components/glossary/GlossaryListSheet";
 import { LocationPickerSheet } from "@/components/map/LocationPickerSheet";
 import { GeminiKeyCard } from "@/components/settings/GeminiKeyCard";
+import { WatermarkSettingsCard } from "@/components/settings/WatermarkSettingsCard";
+import { BankAccountsSheet } from "@/components/settings/BankAccountsSheet";
+import { AccountCard } from "@/components/auth/AccountCard";
+import { useAuthStore } from "@/lib/auth-store";
+import { useCollaborationStore } from "@/lib/collaboration-store";
+import { useMyHomesStore } from "@/lib/my-homes-store";
+import { clearLastSyncedUserId } from "@/lib/cloud-sync";
 
 const TYPE_LABEL: Record<string, string> = {
   new: "Xây nhà mới",
@@ -22,18 +38,39 @@ const TYPE_LABEL: Record<string, string> = {
 
 export default function SettingsPage() {
   const router = useRouter();
+  const authUser = useAuthStore((s) => s.user);
   const homeProfile = useAppStore((s) => s.homeProfile);
   const resetDemo = useAppStore((s) => s.resetDemo);
-  const loadDemo = useAppStore((s) => s.loadDemo);
+  const clearActiveAs = useCollaborationStore((s) => s.clearActiveAs);
+  const setLastActiveHomeId = useMyHomesStore((s) => s.setLastActiveHomeId);
   const [confirmReset, setConfirmReset] = useState(false);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
+  const [bankAccountsOpen, setBankAccountsOpen] = useState(false);
 
   return (
     <div className="pb-6">
       <PageHeader title="Cài đặt" onBack />
 
       <div className="px-5 space-y-5">
+        <AccountCard />
+
+        {authUser && (
+          <button
+            onClick={() => router.push("/account")}
+            className="w-full flex items-center gap-3 bg-surface border border-border rounded-2xl p-4 text-left"
+          >
+            <div className="h-11 w-11 rounded-2xl bg-primary-light text-primary-dark flex items-center justify-center shrink-0">
+              <Building2 size={20} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-[15px]">Tài khoản của tôi</p>
+              <p className="text-xs text-text-secondary">Quản lý nhiều ngôi nhà đang xây</p>
+            </div>
+            <ChevronRight size={18} className="text-text-secondary shrink-0" />
+          </button>
+        )}
+
         <Card className="p-4">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-11 w-11 rounded-2xl bg-primary-light text-primary-dark flex items-center justify-center">
@@ -82,6 +119,20 @@ export default function SettingsPage() {
         </button>
 
         <button
+          onClick={() => router.push("/profile/charter")}
+          className="w-full flex items-center gap-3 bg-surface border border-border rounded-2xl p-4 text-left"
+        >
+          <div className="h-11 w-11 rounded-2xl bg-primary-light text-primary-dark flex items-center justify-center shrink-0">
+            <ScrollText size={20} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-semibold text-[15px]">Kế hoạch ngôi nhà</p>
+            <p className="text-xs text-text-secondary truncate">Thông tin, mục tiêu, quy mô, các giai đoạn</p>
+          </div>
+          <ChevronRight size={18} className="text-text-secondary shrink-0" />
+        </button>
+
+        <button
           onClick={() => setGlossaryOpen(true)}
           className="w-full flex items-center gap-3 bg-surface border border-border rounded-2xl p-4 text-left"
         >
@@ -95,31 +146,37 @@ export default function SettingsPage() {
           <ChevronRight size={18} className="text-text-secondary shrink-0" />
         </button>
 
+        <button
+          onClick={() => setBankAccountsOpen(true)}
+          className="w-full flex items-center gap-3 bg-surface border border-border rounded-2xl p-4 text-left"
+        >
+          <div className="h-11 w-11 rounded-2xl bg-primary-light text-primary-dark flex items-center justify-center shrink-0">
+            <Landmark size={20} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-semibold text-[15px]">🏦 Tài khoản ngân hàng</p>
+            <p className="text-xs text-text-secondary truncate">Theo dõi dòng tiền chi qua từng tài khoản</p>
+          </div>
+          <ChevronRight size={18} className="text-text-secondary shrink-0" />
+        </button>
+
+        <WatermarkSettingsCard />
+
         <GeminiKeyCard />
 
         <Card className="p-4">
           <div className="flex items-start gap-3 mb-3">
             <Info size={18} className="text-text-secondary mt-0.5 shrink-0" />
             <p className="text-sm text-text-secondary leading-relaxed">
-              Đây là bản demo. Toàn bộ dữ liệu được lưu trên thiết bị của bạn, không đồng bộ
-              lên máy chủ.
+              {authUser
+                ? "Dữ liệu được lưu trên thiết bị này và đồng bộ lên tài khoản Google đã đăng nhập."
+                : "Toàn bộ dữ liệu được lưu trên thiết bị của bạn, không đồng bộ lên máy chủ nào."}
             </p>
           </div>
         </Card>
 
-        <Button
-          variant="outline"
-          className="w-full"
-          onClick={() => {
-            loadDemo();
-            notify.success("Đã tải lại dữ liệu mẫu");
-          }}
-        >
-          Tải dữ liệu mẫu
-        </Button>
-
         <Button variant="danger" className="w-full" onClick={() => setConfirmReset(true)}>
-          <RotateCcw size={16} /> Đặt lại dữ liệu demo
+          <RotateCcw size={16} /> Xóa toàn bộ dữ liệu
         </Button>
       </div>
 
@@ -131,6 +188,9 @@ export default function SettingsPage() {
         onCancel={() => setConfirmReset(false)}
         onConfirm={() => {
           resetDemo();
+          clearActiveAs();
+          clearLastSyncedUserId();
+          setLastActiveHomeId(null);
           setConfirmReset(false);
           router.replace("/onboarding");
         }}
@@ -138,6 +198,7 @@ export default function SettingsPage() {
 
       <GlossaryListSheet open={glossaryOpen} onClose={() => setGlossaryOpen(false)} />
       <LocationPickerSheet open={locationOpen} onClose={() => setLocationOpen(false)} />
+      <BankAccountsSheet open={bankAccountsOpen} onClose={() => setBankAccountsOpen(false)} />
     </div>
   );
 }

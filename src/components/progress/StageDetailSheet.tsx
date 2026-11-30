@@ -6,6 +6,7 @@ import { Check, Plus, HelpCircle, ShieldAlert } from "lucide-react";
 import { Sheet } from "@/components/ui/Sheet";
 import { Input, FieldLabel, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { PhotoLightbox } from "@/components/ui/PhotoLightbox";
 import { useAppStore } from "@/lib/store";
 import { Stage, StageStatus } from "@/lib/types";
 import { stageProgress } from "@/lib/calculations";
@@ -27,15 +28,21 @@ export function StageDetailSheet({
   const addChecklistItem = useAppStore((s) => s.addChecklistItem);
   const setStageStatus = useAppStore((s) => s.setStageStatus);
   const setStageNote = useAppStore((s) => s.setStageNote);
+  const setStageDates = useAppStore((s) => s.setStageDates);
   const toggleAskedQuestion = useAppStore((s) => s.toggleAskedQuestion);
   const evidenceRecords = useAppStore((s) => s.evidenceRecords);
 
   const [newItem, setNewItem] = useState("");
   const [note, setNote] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [lightboxSrc, setLightboxSrc] = useState<string | undefined>();
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets to this stage's own note each time a different stage is opened
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets to this stage's own note/ngày each time a different stage is opened
     setNote(stage?.note ?? "");
+    setStartDate(stage?.startDate ?? "");
+    setEndDate(stage?.endDate ?? "");
   }, [stage]);
 
   if (!stage) return null;
@@ -100,10 +107,44 @@ export function StageDetailSheet({
         </div>
 
         <div>
+          <FieldLabel optional>Ngày bắt đầu / kết thúc dự kiến</FieldLabel>
+          <p className="text-xs text-text-secondary mb-2 -mt-1">
+            Dùng để vẽ biểu đồ Gantt ở trang Tiến độ.
+          </p>
+          <div className="flex gap-2">
+            <Input
+              type="date"
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+              onBlur={() => setStageDates(stage.id, startDate || undefined, endDate || undefined)}
+              className="flex-1"
+            />
+            <Input
+              type="date"
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+              onBlur={() => setStageDates(stage.id, startDate || undefined, endDate || undefined)}
+              className="flex-1"
+            />
+          </div>
+        </div>
+
+        <div>
           <FieldLabel>Danh sách việc cần làm</FieldLabel>
           <div className="space-y-1">
             {stage.checklist.map((item) => {
               const checkpoint = matchCheckpointForChecklistTitle(item.title);
+              // Ảnh bằng chứng đã lưu đúng mốc "sắp che kín" khớp với việc
+              // này — map theo tên việc cần làm (qua checkpoint), không chỉ
+              // báo "đã có ảnh chưa" mà cho xem luôn ảnh thật ngay tại đây.
+              const matchingEvidence = checkpoint
+                ? evidenceRecords.filter((e) => e.checkpointType === checkpoint && e.photoUrl)
+                : [];
+              // "Đã có bằng chứng" KHÔNG được chỉ tính theo photoUrl — người
+              // dùng có thể lưu bằng chứng chỉ bằng ghim (pins), không có
+              // ảnh thật (xem EvidenceFormSheet: canSave chỉ cần roomId +
+              // pins.length > 0). Nếu chỉ xét photoUrl, cảnh báo sẽ không
+              // bao giờ hết dù người dùng đã thật sự ghi nhận bằng chứng.
               const hasEvidence = checkpoint
                 ? evidenceRecords.some((e) => e.checkpointType === checkpoint)
                 : true;
@@ -156,6 +197,21 @@ export function StageDetailSheet({
                       Chưa lưu ảnh &quot;{CHECKPOINT_META[checkpoint].label.toLowerCase()}&quot; —
                       lưu trước khi che kín
                     </Link>
+                  )}
+                  {matchingEvidence.length > 0 && (
+                    <div className="flex gap-1.5 ml-8 mb-1.5">
+                      {matchingEvidence.map((e) => (
+                        <button
+                          key={e.id}
+                          type="button"
+                          onClick={() => setLightboxSrc(e.photoUrl)}
+                          className="h-10 w-10 rounded-lg overflow-hidden border border-border shrink-0"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={e.photoUrl} alt="" className="h-full w-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
                   )}
                 </div>
               );
@@ -258,6 +314,8 @@ export function StageDetailSheet({
           thu hoặc kiểm định kỹ thuật chuyên môn.
         </p>
       </div>
+
+      <PhotoLightbox src={lightboxSrc} open={!!lightboxSrc} onClose={() => setLightboxSrc(undefined)} />
     </Sheet>
   );
 }

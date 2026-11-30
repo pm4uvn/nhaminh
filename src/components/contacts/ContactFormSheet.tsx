@@ -33,6 +33,9 @@ export function ContactFormSheet({
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
   const [phone, setPhone] = useState("");
+  const [bankName, setBankName] = useState("");
+  const [bankAccountNumber, setBankAccountNumber] = useState("");
+  const [bankAccountHolder, setBankAccountHolder] = useState("");
 
   useEffect(() => {
     if (open) {
@@ -40,6 +43,9 @@ export function ContactFormSheet({
       setName(editing?.name ?? "");
       setRole(editing?.role ?? "");
       setPhone(editing?.phone ?? "");
+      setBankName(editing?.bankName ?? "");
+      setBankAccountNumber(editing?.bankAccountNumber ?? "");
+      setBankAccountHolder(editing?.bankAccountHolder ?? "");
     }
   }, [open, editing]);
 
@@ -47,11 +53,19 @@ export function ContactFormSheet({
 
   const handleSave = () => {
     if (!canSave) return;
+    const patch = {
+      name,
+      role,
+      phone: phone || undefined,
+      bankName: bankName.trim() || undefined,
+      bankAccountNumber: bankAccountNumber.trim() || undefined,
+      bankAccountHolder: bankAccountHolder.trim() || undefined,
+    };
     if (editing) {
-      updateContact(editing.id, { name, role, phone: phone || undefined });
+      updateContact(editing.id, patch);
       notify.success("Đã cập nhật thông tin");
     } else {
-      addContact({ name, role, phone: phone || undefined });
+      addContact(patch);
       notify.success("Đã thêm thầu/nhà cung cấp mới");
     }
     onClose();
@@ -102,6 +116,26 @@ export function ContactFormSheet({
             placeholder="090..."
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+          />
+        </div>
+
+        <div className="space-y-3">
+          <FieldLabel optional>🏦 Tài khoản ngân hàng nhận thanh toán</FieldLabel>
+          <Input
+            placeholder="Ngân hàng — vd: Vietcombank"
+            value={bankName}
+            onChange={(e) => setBankName(e.target.value)}
+          />
+          <Input
+            placeholder="Số tài khoản"
+            inputMode="numeric"
+            value={bankAccountNumber}
+            onChange={(e) => setBankAccountNumber(e.target.value)}
+          />
+          <Input
+            placeholder="Chủ tài khoản (nếu khác tên ở trên)"
+            value={bankAccountHolder}
+            onChange={(e) => setBankAccountHolder(e.target.value)}
           />
         </div>
 

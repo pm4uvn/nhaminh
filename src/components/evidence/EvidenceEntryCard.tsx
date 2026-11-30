@@ -1,8 +1,26 @@
 import Link from "next/link";
 import { ShieldCheck, ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { ShortcutTile } from "@/components/dashboard/ShortcutTile";
 
-export function EvidenceEntryCard({ count }: { count: number }) {
+export function EvidenceEntryCard({
+  count,
+  variant = "card",
+}: {
+  count: number;
+  variant?: "card" | "tile";
+}) {
+  if (variant === "tile") {
+    return (
+      <ShortcutTile
+        href="/evidence"
+        icon={ShieldCheck}
+        label="Trước khi che kín"
+        tone="bg-terracotta/15 text-terracotta"
+      />
+    );
+  }
+
   return (
     <Link href="/evidence">
       <Card className="p-4 flex items-center gap-3">

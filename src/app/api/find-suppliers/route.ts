@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, getClientKey } from "@/lib/rate-limit";
 import { callGeminiWithFallback, extractGeminiText } from "@/lib/gemini-client";
+import { buildModelChain } from "@/lib/gemini-models";
 
 // Google Search grounding tính phí/hạn mức riêng theo tài khoản (billing),
 // không theo quota riêng từng model như chat/OCR thường — nên chỉ thử 2
 // model thay vì toàn bộ chuỗi, tránh lặp vô ích khi 429 là do billing.
-const SEARCH_MODEL_CHAIN = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+const SEARCH_MODEL_CHAIN = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 const MAX_QUERY_LENGTH = 200;
 const RATE_LIMIT = 10;
 const RATE_WINDOW_MS = 5 * 60 * 1000;
@@ -48,7 +49,7 @@ function extractJsonArray(text: string): SupplierResult[] | null {
 }
 
 export async function POST(req: NextRequest) {
-  const rate = checkRateLimit(getClientKey(req), RATE_LIMIT, RATE_WINDOW_MS);
+  const rate = checkRateLimit(`find-suppliers:${getClientKey(req)}`, RATE_LIMIT, RATE_WINDOW_MS);
   if (!rate.allowed) {
     return NextResponse.json(
       { ok: false, message: `Bạn tìm hơi nhanh, thử lại sau ${rate.retryAfterSeconds} giây nhé.` },
@@ -56,7 +57,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: { query?: string; apiKey?: string };
+  let body: { query?: string; apiKey?: string; model?: string };
   try {
     body = await req.json();
   } catch {
@@ -87,7 +88,7 @@ export async function POST(req: NextRequest) {
           maxOutputTokens: 1000,
         },
       },
-      SEARCH_MODEL_CHAIN
+      buildModelChain(body.model, SEARCH_MODEL_CHAIN)
     );
 
     if (!result.ok) {

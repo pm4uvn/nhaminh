@@ -1,25 +1,23 @@
+import { GEMINI_MODELS } from "./gemini-models";
+
 /**
  * Danh sách model Gemini dùng cho các route text-out (chat, OCR, tìm kiếm),
- * theo đúng các model thực tế đang khả dụng trên tài khoản (xem bảng quota
- * aistudio.google.com/docs/rate-limits) — ưu tiên model có hạn mức
+ * lấy từ danh mục model ở `gemini-models.ts` — ưu tiên model có hạn mức
  * lượt/ngày (RPD) cao nhất trước, vì mỗi model có pool quota RIÊNG. Khi một
  * model bị quá tải (503) hoặc hết hạn mức (429), route tự động thử model
  * tiếp theo trong danh sách thay vì báo lỗi ngay.
+ *
+ * Bỏ qua các model có `caution` (vd Gemma) — không tự động rơi vào các
+ * model này khi dự phòng, chỉ dùng khi người dùng chủ động chọn (xem
+ * `buildModelChain`).
  */
-export const TEXT_MODEL_FALLBACK_CHAIN = [
-  "gemini-3.5-flash-lite", // RPD 500 — ưu tiên cao nhất
-  "gemini-3.1-flash-lite", // RPD 500
-  "gemini-2.5-flash-lite", // RPD 20
-  "gemini-3-flash", // RPD 20
-  "gemini-3.6-flash", // RPD 20
-  "gemini-3.8-flash", // RPD 20, RPM thấp (5)
-];
+export const TEXT_MODEL_FALLBACK_CHAIN = GEMINI_MODELS.filter((m) => !m.caution).map((m) => m.id);
 
 export interface GeminiCallSuccess {
   ok: true;
   data: {
     candidates?: {
-      content?: { parts?: { text?: string }[] };
+      content?: { parts?: { text?: string; thought?: boolean }[] };
     }[];
     promptFeedback?: { blockReason?: string };
   };
@@ -34,9 +32,10 @@ export interface GeminiCallFailure {
 
 /**
  * Gọi lần lượt từng model trong `models` cho tới khi có model trả về 2xx.
- * Chỉ coi 429 (hết hạn mức) và 503 (quá tải) là lỗi "thử model khác" —
- * các lỗi khác (400/401/403 — sai key/định dạng request) dừng ngay vì thử
- * model khác cũng sẽ lỗi y hệt.
+ * Coi 429 (hết hạn mức), 503 (quá tải) và 404 (model không còn tồn tại/bị
+ * Google ngừng cho tài khoản này — đã gặp thật với gemini-2.5-flash và
+ * gemini-2.5-flash-lite) là lỗi "thử model khác" — các lỗi khác (400/401/403
+ * — sai key/định dạng request) dừng ngay vì thử model khác cũng sẽ lỗi y hệt.
  */
 export async function callGeminiWithFallback(
   apiKey: string,
@@ -65,7 +64,7 @@ export async function callGeminiWithFallback(
     const errorText = await res.text();
     last = { ok: false, status: res.status, errorText };
 
-    if (res.status !== 429 && res.status !== 503) {
+    if (res.status !== 429 && res.status !== 503 && res.status !== 404) {
       break;
     }
   }
@@ -73,6 +72,15 @@ export async function callGeminiWithFallback(
   return last;
 }
 
+/**
+ * Ghép text trả lời thật — bỏ qua các phần "thought" (suy luận nội bộ) mà
+ * các model có chế độ "thinking" (vd Gemini 4 Hydrogen, Gemma 4) trả về
+ * trước câu trả lời cuối cùng; nếu nối cả 2 phần sẽ lộ ra đoạn suy luận lộn
+ * xộn thay vì câu trả lời sạch.
+ */
 export function extractGeminiText(data: GeminiCallSuccess["data"]): string | undefined {
-  return data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("");
+  return data.candidates?.[0]?.content?.parts
+    ?.filter((p) => !p.thought)
+    .map((p) => p.text ?? "")
+    .join("");
 }

@@ -1,17 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, getClientKey } from "@/lib/rate-limit";
-import { callGeminiWithFallback, extractGeminiText } from "@/lib/gemini-client";
+import { callGeminiWithFallback, extractGeminiText, TEXT_MODEL_FALLBACK_CHAIN } from "@/lib/gemini-client";
+import { buildModelChain } from "@/lib/gemini-models";
+import { assistantToneInstruction } from "@/lib/assistant-tone";
 
 const MAX_QUESTION_LENGTH = 500;
 const RATE_LIMIT = 20; // lượt / cửa sổ
 const RATE_WINDOW_MS = 5 * 60 * 1000; // 5 phút
 
-const SYSTEM_PROMPT_HEADER = `Bạn là trợ lý của ứng dụng "Nhà Mình", giúp một người đang xây/sửa nhà lần đầu, không có chuyên môn xây dựng, hiểu rõ tình hình ngôi nhà của chính họ.
+const SYSTEM_PROMPT_HEADER = (toneInstruction: string) => `Bạn là trợ lý của ứng dụng "Nhà Mình", giúp một người đang xây/sửa nhà lần đầu, không có chuyên môn xây dựng, hiểu rõ tình hình ngôi nhà của chính họ.
 
 QUY TẮC:
 - Chỉ trả lời dựa trên "DỮ LIỆU DỰ ÁN" được cung cấp dưới đây. Không bịa thêm số liệu không có trong dữ liệu.
 - Nếu không đủ dữ liệu để trả lời chắc chắn, hãy nói rõ là không có đủ thông tin, đừng đoán.
-- Trả lời ngắn gọn (2-4 câu), bằng tiếng Việt đời thường, dễ hiểu, giọng điệu ấm áp, trấn an — không dùng thuật ngữ xây dựng khó hiểu.
+- Trả lời ngắn gọn (2-4 câu), bằng tiếng Việt đời thường, dễ hiểu, ${toneInstruction} — không dùng thuật ngữ xây dựng khó hiểu.
 - Không đưa ra tư vấn pháp lý, kỹ thuật kết cấu, hoặc tài chính chuyên sâu — chỉ tóm tắt và nhận xét dựa trên dữ liệu.
 - Nếu câu hỏi không liên quan đến ngôi nhà/dự án này, hãy lịch sự nói rằng bạn chỉ hỗ trợ các câu hỏi về dự án xây nhà của người dùng.
 
@@ -19,7 +21,7 @@ DỮ LIỆU DỰ ÁN:
 `;
 
 export async function POST(req: NextRequest) {
-  const rate = checkRateLimit(getClientKey(req), RATE_LIMIT, RATE_WINDOW_MS);
+  const rate = checkRateLimit(`assistant:${getClientKey(req)}`, RATE_LIMIT, RATE_WINDOW_MS);
   if (!rate.allowed) {
     return NextResponse.json(
       {
@@ -31,7 +33,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: { question?: string; context?: string; apiKey?: string };
+  let body: { question?: string; context?: string; apiKey?: string; model?: string; tone?: string };
   try {
     body = await req.json();
   } catch {
@@ -67,16 +69,20 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const result = await callGeminiWithFallback(apiKey, {
-      systemInstruction: {
-        parts: [{ text: SYSTEM_PROMPT_HEADER + context }],
+    const result = await callGeminiWithFallback(
+      apiKey,
+      {
+        systemInstruction: {
+          parts: [{ text: SYSTEM_PROMPT_HEADER(assistantToneInstruction(body.tone)) + context }],
+        },
+        contents: [{ role: "user", parts: [{ text: question }] }],
+        generationConfig: {
+          temperature: 0.4,
+          maxOutputTokens: 400,
+        },
       },
-      contents: [{ role: "user", parts: [{ text: question }] }],
-      generationConfig: {
-        temperature: 0.4,
-        maxOutputTokens: 400,
-      },
-    });
+      buildModelChain(body.model, TEXT_MODEL_FALLBACK_CHAIN)
+    );
 
     if (!result.ok) {
       console.error("Gemini API error:", result.status, result.errorText);
@@ -116,7 +122,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    return NextResponse.json({ ok: true, answer: answer.trim() });
+    return NextResponse.json({ ok: true, answer: answer.trim(), model: result.model });
   } catch (err) {
     console.error("Assistant route error:", err);
     return NextResponse.json(

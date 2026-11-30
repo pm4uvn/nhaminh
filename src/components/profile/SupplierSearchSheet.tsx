@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Field";
 import { StarRating } from "@/components/contacts/StarRating";
 import { useGeminiKeyStore } from "@/lib/gemini-key-store";
+import { useGeminiModelStore } from "@/lib/gemini-model-store";
 import { useAppStore } from "@/lib/store";
 import { notify } from "@/lib/toast";
 import { Search, MapPin, ExternalLink, Plus, KeyRound } from "lucide-react";
@@ -22,6 +23,7 @@ interface SupplierResult {
 
 export function SupplierSearchSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const geminiApiKey = useGeminiKeyStore((s) => s.apiKey);
+  const geminiModel = useGeminiModelStore((s) => s.selectedModel);
   const addMaterial = useAppStore((s) => s.addMaterial);
 
   const [query, setQuery] = useState("");
@@ -39,7 +41,7 @@ export function SupplierSearchSheet({ open, onClose }: { open: boolean; onClose:
       const res = await fetch("/api/find-suppliers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, apiKey: geminiApiKey }),
+        body: JSON.stringify({ query, apiKey: geminiApiKey, model: geminiModel }),
       });
       const data = await res.json();
       if (data.ok) {

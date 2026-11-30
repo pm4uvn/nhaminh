@@ -1,4 +1,5 @@
-import { Expense, Stage } from "./types";
+import { ContractRecord, Expense, ExpenseCategory, Stage } from "./types";
+import { contractValueWithVat } from "./contracts";
 
 export function totalPaid(expenses: Expense[]): number {
   return expenses.reduce((sum, e) => sum + e.amount, 0);
@@ -160,6 +161,101 @@ export function monthlyExpenseTotals(expenses: Expense[], monthsBack = 3): Month
   return result;
 }
 
+export type ExpensePeriod = "week" | "month" | "quarter" | "year";
+
+export interface ExpensePeriodTotal {
+  key: string;
+  /** Nhãn đầy đủ, dùng cho tooltip — vd "Tháng 11/2026", "Quý 4/2026" */
+  label: string;
+  /** Nhãn ngắn, dùng cho trục biểu đồ — vd "T11", "Q4", "2026" */
+  shortLabel: string;
+  total: number;
+}
+
+function startOfWeek(d: Date): Date {
+  const date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const day = date.getDay(); // 0 = CN
+  date.setDate(date.getDate() + (day === 0 ? -6 : 1 - day)); // về Thứ Hai
+  return date;
+}
+
+function startOfQuarter(d: Date): Date {
+  return new Date(d.getFullYear(), Math.floor(d.getMonth() / 3) * 3, 1);
+}
+
+function addPeriod(d: Date, period: ExpensePeriod, amount: number): Date {
+  const date = new Date(d);
+  if (period === "week") date.setDate(date.getDate() + amount * 7);
+  else if (period === "month") date.setMonth(date.getMonth() + amount);
+  else if (period === "quarter") date.setMonth(date.getMonth() + amount * 3);
+  else date.setFullYear(date.getFullYear() + amount);
+  return date;
+}
+
+function shortDate(d: Date): string {
+  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+/**
+ * Tổng chi phí theo từng mốc thời gian (tuần/tháng/quý/năm), tính lùi từ mốc
+ * hiện tại — dùng cho biểu đồ "Chi phí theo..." có thể đổi độ chi tiết thời
+ * gian. Mỗi mốc lấy đúng khoảng [start, end) theo lịch dương, không suy đoán.
+ */
+export function expensePeriodTotals(
+  expenses: Expense[],
+  period: ExpensePeriod,
+  periodsBack: number
+): ExpensePeriodTotal[] {
+  const now = new Date();
+  const currentStart =
+    period === "week"
+      ? startOfWeek(now)
+      : period === "month"
+        ? new Date(now.getFullYear(), now.getMonth(), 1)
+        : period === "quarter"
+          ? startOfQuarter(now)
+          : new Date(now.getFullYear(), 0, 1);
+
+  const result: ExpensePeriodTotal[] = [];
+  for (let i = periodsBack - 1; i >= 0; i--) {
+    const start = addPeriod(currentStart, period, -i);
+    const end = addPeriod(start, period, 1);
+    const total = expenses
+      .filter((e) => {
+        const d = new Date(e.date);
+        return d >= start && d < end;
+      })
+      .reduce((sum, e) => sum + e.amount, 0);
+
+    let key: string;
+    let label: string;
+    let shortLabel: string;
+    if (period === "week") {
+      const endDisplay = new Date(end);
+      endDisplay.setDate(endDisplay.getDate() - 1);
+      key = start.toISOString().slice(0, 10);
+      label = `Tuần ${shortDate(start)} - ${shortDate(endDisplay)}/${start.getFullYear()}`;
+      shortLabel = shortDate(start);
+    } else if (period === "month") {
+      key = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}`;
+      label = `Tháng ${start.getMonth() + 1}/${start.getFullYear()}`;
+      shortLabel = `T${start.getMonth() + 1}`;
+    } else if (period === "quarter") {
+      const q = Math.floor(start.getMonth() / 3) + 1;
+      key = `${start.getFullYear()}-Q${q}`;
+      label = `Quý ${q}/${start.getFullYear()}`;
+      shortLabel = `Q${q}`;
+    } else {
+      key = `${start.getFullYear()}`;
+      label = `Năm ${start.getFullYear()}`;
+      shortLabel = `${start.getFullYear()}`;
+    }
+
+    result.push({ key, label, shortLabel, total });
+  }
+  return result;
+}
+
 export function expenseCategoryTotal(
   expenses: Expense[],
   category: Expense["category"]
@@ -167,4 +263,36 @@ export function expenseCategoryTotal(
   return expenses
     .filter((e) => e.category === category)
     .reduce((sum, e) => sum + e.amount, 0);
+}
+
+/** Tổng giá trị (gồm VAT) các hợp đồng đã gắn nhóm chi phí này. */
+export function contractTotalForCategory(
+  contractRecords: ContractRecord[],
+  category: ExpenseCategory
+): number {
+  return contractRecords
+    .filter((c) => c.category === category)
+    .reduce((sum, c) => sum + contractValueWithVat(c), 0);
+}
+
+/**
+ * Ngân sách dự kiến cho 1 nhóm chi phí = tổng hợp đồng đã gắn nhóm (gồm VAT)
+ * + số tự nhập tay cho phần chưa có hợp đồng — CỘNG DỒN, không thay thế nhau.
+ * Trả `undefined` khi chưa có cả 2 nguồn — KHÔNG trả 0, tránh ngầm hiểu là đã
+ * chốt ngân sách bằng 0 cho nhóm đó.
+ */
+export function estimatedForCategory(
+  contractRecords: ContractRecord[],
+  categoryEstimates: Partial<Record<ExpenseCategory, number>> | undefined,
+  category: ExpenseCategory
+): number | undefined {
+  const contractTotal = contractTotalForCategory(contractRecords, category);
+  const manual = categoryEstimates?.[category] ?? 0;
+  const total = contractTotal + manual;
+  return total > 0 ? total : undefined;
+}
+
+/** Tổng các khoản chi được đánh dấu "phát sinh ngoài dự toán". */
+export function changeOrderTotal(expenses: Expense[]): number {
+  return expenses.filter((e) => e.isChangeOrder).reduce((sum, e) => sum + e.amount, 0);
 }

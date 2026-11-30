@@ -1,0 +1,4446 @@
+{
+  "template_version": "1.0.0-example",
+  "status": "draft",
+  "notes": "Seed tham khảo, không phải danh mục bắt buộc; checklist và dependencies mẫu chưa đầy đủ.",
+  "phases": [
+    {
+      "code": "00",
+      "name_vi": "Chuẩn bị xây dựng",
+      "name_en": "Pre-construction",
+      "sort_order": 0
+    },
+    {
+      "code": "01",
+      "name_vi": "Phần thô",
+      "name_en": "Rough construction",
+      "sort_order": 1
+    },
+    {
+      "code": "02",
+      "name_vi": "Hoàn thiện",
+      "name_en": "Finishing",
+      "sort_order": 2
+    },
+    {
+      "code": "03",
+      "name_vi": "Nội thất",
+      "name_en": "Interior fit-out",
+      "sort_order": 3
+    },
+    {
+      "code": "04",
+      "name_vi": "Bàn giao & bảo hành",
+      "name_en": "Handover & maintenance",
+      "sort_order": 4
+    }
+  ],
+  "work_packages": [
+    {
+      "code": "00.01",
+      "phase_code": "00",
+      "name_vi": "Khảo sát và pháp lý",
+      "sort_order": 1
+    },
+    {
+      "code": "00.02",
+      "phase_code": "00",
+      "name_vi": "Thiết kế",
+      "sort_order": 2
+    },
+    {
+      "code": "00.03",
+      "phase_code": "00",
+      "name_vi": "Ngân sách và nhà thầu",
+      "sort_order": 3
+    },
+    {
+      "code": "01.01",
+      "phase_code": "01",
+      "name_vi": "Chuẩn bị công trường",
+      "sort_order": 1
+    },
+    {
+      "code": "01.02",
+      "phase_code": "01",
+      "name_vi": "Phần ngầm",
+      "sort_order": 2
+    },
+    {
+      "code": "01.03",
+      "phase_code": "01",
+      "name_vi": "Kết cấu phần thân",
+      "sort_order": 3
+    },
+    {
+      "code": "01.04",
+      "phase_code": "01",
+      "name_vi": "Kết cấu mái",
+      "sort_order": 4
+    },
+    {
+      "code": "01.05",
+      "phase_code": "01",
+      "name_vi": "Xây tường",
+      "sort_order": 5
+    },
+    {
+      "code": "01.06",
+      "phase_code": "01",
+      "name_vi": "MEP âm",
+      "sort_order": 6
+    },
+    {
+      "code": "01.07",
+      "phase_code": "01",
+      "name_vi": "Tô trát",
+      "sort_order": 7
+    },
+    {
+      "code": "02.01",
+      "phase_code": "02",
+      "name_vi": "Chống thấm",
+      "sort_order": 1
+    },
+    {
+      "code": "02.02",
+      "phase_code": "02",
+      "name_vi": "Chống thấm ngoài nhà",
+      "sort_order": 2
+    },
+    {
+      "code": "02.03",
+      "phase_code": "02",
+      "name_vi": "Cán nền và ốp lát",
+      "sort_order": 3
+    },
+    {
+      "code": "02.04",
+      "phase_code": "02",
+      "name_vi": "Trần",
+      "sort_order": 4
+    },
+    {
+      "code": "02.05",
+      "phase_code": "02",
+      "name_vi": "Sơn",
+      "sort_order": 5
+    },
+    {
+      "code": "02.06",
+      "phase_code": "02",
+      "name_vi": "Cửa và kính",
+      "sort_order": 6
+    },
+    {
+      "code": "02.07",
+      "phase_code": "02",
+      "name_vi": "Đá và lan can",
+      "sort_order": 7
+    },
+    {
+      "code": "02.08",
+      "phase_code": "02",
+      "name_vi": "Thiết bị điện",
+      "sort_order": 8
+    },
+    {
+      "code": "02.09",
+      "phase_code": "02",
+      "name_vi": "Tủ điện",
+      "sort_order": 9
+    },
+    {
+      "code": "02.10",
+      "phase_code": "02",
+      "name_vi": "Thiết bị vệ sinh",
+      "sort_order": 10
+    },
+    {
+      "code": "02.11",
+      "phase_code": "02",
+      "name_vi": "Điều hòa",
+      "sort_order": 11
+    },
+    {
+      "code": "02.12",
+      "phase_code": "02",
+      "name_vi": "Ngoại thất",
+      "sort_order": 12
+    },
+    {
+      "code": "03.01",
+      "phase_code": "03",
+      "name_vi": "Chuẩn bị nội thất",
+      "sort_order": 1
+    },
+    {
+      "code": "03.02",
+      "phase_code": "03",
+      "name_vi": "Nội thất cố định",
+      "sort_order": 2
+    },
+    {
+      "code": "03.03",
+      "phase_code": "03",
+      "name_vi": "Nội thất rời",
+      "sort_order": 3
+    },
+    {
+      "code": "03.04",
+      "phase_code": "03",
+      "name_vi": "Thiết bị bếp",
+      "sort_order": 4
+    },
+    {
+      "code": "03.05",
+      "phase_code": "03",
+      "name_vi": "Gia dụng",
+      "sort_order": 5
+    },
+    {
+      "code": "03.06",
+      "phase_code": "03",
+      "name_vi": "Trang trí",
+      "sort_order": 6
+    },
+    {
+      "code": "03.07",
+      "phase_code": "03",
+      "name_vi": "Smart home",
+      "sort_order": 7
+    },
+    {
+      "code": "04.01",
+      "phase_code": "04",
+      "name_vi": "Bàn giao và bảo hành",
+      "sort_order": 1
+    }
+  ],
+  "tasks": [
+    {
+      "code": "00.01.01",
+      "work_package_code": "00.01",
+      "name_vi": "Khảo sát hiện trạng",
+      "repeat_scope": "project",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.01.02",
+      "work_package_code": "00.01",
+      "name_vi": "Khảo sát địa chất",
+      "repeat_scope": "project",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [
+        "geotechnical_survey"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.01.03",
+      "work_package_code": "00.01",
+      "name_vi": "Giấy phép xây dựng",
+      "repeat_scope": "project",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [
+        "permit_required"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.02.01",
+      "work_package_code": "00.02",
+      "name_vi": "Thiết kế kiến trúc",
+      "repeat_scope": "project",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.02.02",
+      "work_package_code": "00.02",
+      "name_vi": "Thiết kế kết cấu",
+      "repeat_scope": "project",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.02.03",
+      "work_package_code": "00.02",
+      "name_vi": "Thiết kế MEP",
+      "repeat_scope": "project",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.02.04",
+      "work_package_code": "00.02",
+      "name_vi": "Thiết kế nội thất",
+      "repeat_scope": "project",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.03.01",
+      "work_package_code": "00.03",
+      "name_vi": "Lập dự toán",
+      "repeat_scope": "project",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.03.02",
+      "work_package_code": "00.03",
+      "name_vi": "Lựa chọn nhà thầu",
+      "repeat_scope": "project",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.03.03",
+      "work_package_code": "00.03",
+      "name_vi": "Ký hợp đồng",
+      "repeat_scope": "project",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "00.03.04",
+      "work_package_code": "00.03",
+      "name_vi": "Bàn giao mặt bằng",
+      "repeat_scope": "project",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "01.01.01",
+      "work_package_code": "01.01",
+      "name_vi": "Rào chắn công trường",
+      "repeat_scope": "project",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "01.01.02",
+      "work_package_code": "01.01",
+      "name_vi": "Điện nước tạm",
+      "repeat_scope": "project",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "01.01.03",
+      "work_package_code": "01.01",
+      "name_vi": "Định vị tim trục",
+      "repeat_scope": "project",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "01.01.04",
+      "work_package_code": "01.01",
+      "name_vi": "Tập kết vật tư",
+      "repeat_scope": "project",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "01.01.05",
+      "work_package_code": "01.01",
+      "name_vi": "Biện pháp an toàn",
+      "repeat_scope": "project",
+      "sort_order": 5,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "01.01.06",
+      "work_package_code": "01.01",
+      "name_vi": "Tháo dỡ công trình cũ",
+      "repeat_scope": "project",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [
+        "demolition"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "01.02.01",
+      "work_package_code": "01.02",
+      "name_vi": "Thi công cọc móng",
+      "repeat_scope": "project",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure",
+        "pile_foundation"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": "m",
+      "default_duration_days": null,
+      "requires_inspection": true,
+      "checklist": [
+        {
+          "name_vi": "Đối chiếu hồ sơ cọc và biên bản nghiệm thu",
+          "required": true
+        }
+      ],
+      "material_categories": [
+        "concrete_pile"
+      ]
+    },
+    {
+      "code": "01.02.02",
+      "work_package_code": "01.02",
+      "name_vi": "Đào đất",
+      "repeat_scope": "project",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.03",
+      "work_package_code": "01.02",
+      "name_vi": "Bê tông lót",
+      "repeat_scope": "project",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.04",
+      "work_package_code": "01.02",
+      "name_vi": "Cốt thép móng",
+      "repeat_scope": "project",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.05",
+      "work_package_code": "01.02",
+      "name_vi": "Cốp pha móng",
+      "repeat_scope": "project",
+      "sort_order": 5,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.06",
+      "work_package_code": "01.02",
+      "name_vi": "Đổ bê tông móng",
+      "repeat_scope": "project",
+      "sort_order": 6,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": "m³",
+      "default_duration_days": null,
+      "requires_inspection": true,
+      "checklist": [
+        {
+          "name_vi": "Có hồ sơ nghiệm thu trước khi đổ",
+          "required": true
+        }
+      ],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.07",
+      "work_package_code": "01.02",
+      "name_vi": "Đài móng",
+      "repeat_scope": "project",
+      "sort_order": 7,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.08",
+      "work_package_code": "01.02",
+      "name_vi": "Giằng móng",
+      "repeat_scope": "project",
+      "sort_order": 8,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.09",
+      "work_package_code": "01.02",
+      "name_vi": "Thi công tầng hầm",
+      "repeat_scope": "project",
+      "sort_order": 9,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure",
+        "basement"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.10",
+      "work_package_code": "01.02",
+      "name_vi": "Hầm tự hoại",
+      "repeat_scope": "project",
+      "sort_order": 10,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure",
+        "septic_tank"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.11",
+      "work_package_code": "01.02",
+      "name_vi": "Bể nước ngầm",
+      "repeat_scope": "project",
+      "sort_order": 11,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure",
+        "underground_tank"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.12",
+      "work_package_code": "01.02",
+      "name_vi": "Đường ống ngầm",
+      "repeat_scope": "project",
+      "sort_order": 12,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.13",
+      "work_package_code": "01.02",
+      "name_vi": "San lấp đầm nền",
+      "repeat_scope": "project",
+      "sort_order": 13,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.02.14",
+      "work_package_code": "01.02",
+      "name_vi": "Bê tông nền",
+      "repeat_scope": "project",
+      "sort_order": 14,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.01",
+      "work_package_code": "01.03",
+      "name_vi": "Cốt thép cột",
+      "repeat_scope": "floor",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.02",
+      "work_package_code": "01.03",
+      "name_vi": "Cốp pha cột",
+      "repeat_scope": "floor",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.03",
+      "work_package_code": "01.03",
+      "name_vi": "Đổ bê tông cột",
+      "repeat_scope": "floor",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.04",
+      "work_package_code": "01.03",
+      "name_vi": "Cốp pha dầm sàn",
+      "repeat_scope": "floor",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.05",
+      "work_package_code": "01.03",
+      "name_vi": "Cốt thép dầm sàn",
+      "repeat_scope": "floor",
+      "sort_order": 5,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.06",
+      "work_package_code": "01.03",
+      "name_vi": "Ống chờ MEP",
+      "repeat_scope": "floor",
+      "sort_order": 6,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.07",
+      "work_package_code": "01.03",
+      "name_vi": "Nghiệm thu trước đổ bê tông",
+      "repeat_scope": "floor",
+      "sort_order": 7,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": true,
+      "checklist": [
+        {
+          "name_vi": "Kiểm tra cốt thép, cốp pha và ống chờ theo hồ sơ thiết kế",
+          "required": true
+        }
+      ],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.08",
+      "work_package_code": "01.03",
+      "name_vi": "Đổ bê tông dầm sàn",
+      "repeat_scope": "floor",
+      "sort_order": 8,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.09",
+      "work_package_code": "01.03",
+      "name_vi": "Thi công cầu thang",
+      "repeat_scope": "floor",
+      "sort_order": 9,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure",
+        "stairs"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.10",
+      "work_package_code": "01.03",
+      "name_vi": "Bảo dưỡng bê tông",
+      "repeat_scope": "floor",
+      "sort_order": 10,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.03.11",
+      "work_package_code": "01.03",
+      "name_vi": "Tháo cốp pha",
+      "repeat_scope": "floor",
+      "sort_order": 11,
+      "is_optional": false,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.04.01",
+      "work_package_code": "01.04",
+      "name_vi": "Kết cấu mái bê tông",
+      "repeat_scope": "zone",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure",
+        "concrete_roof"
+      ],
+      "room_types": [],
+      "zone_types": [
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.04.02",
+      "work_package_code": "01.04",
+      "name_vi": "Kết cấu mái dốc",
+      "repeat_scope": "zone",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure",
+        "sloped_roof"
+      ],
+      "room_types": [],
+      "zone_types": [
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.04.03",
+      "work_package_code": "01.04",
+      "name_vi": "Tum thang",
+      "repeat_scope": "zone",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure",
+        "roof_access"
+      ],
+      "room_types": [],
+      "zone_types": [
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.04.04",
+      "work_package_code": "01.04",
+      "name_vi": "Sê nô",
+      "repeat_scope": "zone",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.04.05",
+      "work_package_code": "01.04",
+      "name_vi": "Tường chắn mái",
+      "repeat_scope": "zone",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.04.06",
+      "work_package_code": "01.04",
+      "name_vi": "Kết cấu đỡ bồn nước",
+      "repeat_scope": "zone",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [
+        "new_structure"
+      ],
+      "room_types": [],
+      "zone_types": [
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "steel",
+        "stone",
+        "sand",
+        "ready_mix"
+      ]
+    },
+    {
+      "code": "01.05.01",
+      "work_package_code": "01.05",
+      "name_vi": "Xây tường bao",
+      "repeat_scope": "floor",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "unburnt_brick",
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.05.02",
+      "work_package_code": "01.05",
+      "name_vi": "Xây tường ngăn",
+      "repeat_scope": "floor",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "unburnt_brick",
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.05.03",
+      "work_package_code": "01.05",
+      "name_vi": "Lanh tô cửa",
+      "repeat_scope": "floor",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "unburnt_brick",
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.05.04",
+      "work_package_code": "01.05",
+      "name_vi": "Giằng tường",
+      "repeat_scope": "floor",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "unburnt_brick",
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.05.05",
+      "work_package_code": "01.05",
+      "name_vi": "Hộp gen",
+      "repeat_scope": "floor",
+      "sort_order": 5,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "unburnt_brick",
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.05.06",
+      "work_package_code": "01.05",
+      "name_vi": "Gia cố tiếp giáp",
+      "repeat_scope": "floor",
+      "sort_order": 6,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "unburnt_brick",
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.06.01",
+      "work_package_code": "01.06",
+      "name_vi": "Định vị thiết bị điện",
+      "repeat_scope": "floor",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.02",
+      "work_package_code": "01.06",
+      "name_vi": "Ống luồn điện",
+      "repeat_scope": "floor",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.03",
+      "work_package_code": "01.06",
+      "name_vi": "Đế âm công tắc ổ cắm",
+      "repeat_scope": "floor",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.04",
+      "work_package_code": "01.06",
+      "name_vi": "Dây cáp điện âm",
+      "repeat_scope": "floor",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.05",
+      "work_package_code": "01.06",
+      "name_vi": "Ống cấp nước",
+      "repeat_scope": "floor",
+      "sort_order": 5,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.06",
+      "work_package_code": "01.06",
+      "name_vi": "Ống thoát nước",
+      "repeat_scope": "floor",
+      "sort_order": 6,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.07",
+      "work_package_code": "01.06",
+      "name_vi": "Ống thông hơi",
+      "repeat_scope": "floor",
+      "sort_order": 7,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.08",
+      "work_package_code": "01.06",
+      "name_vi": "Ống chờ điều hòa",
+      "repeat_scope": "floor",
+      "sort_order": 8,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.09",
+      "work_package_code": "01.06",
+      "name_vi": "Dây mạng",
+      "repeat_scope": "floor",
+      "sort_order": 9,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.10",
+      "work_package_code": "01.06",
+      "name_vi": "Dây camera",
+      "repeat_scope": "floor",
+      "sort_order": 10,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.11",
+      "work_package_code": "01.06",
+      "name_vi": "Tiếp địa",
+      "repeat_scope": "floor",
+      "sort_order": 11,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.12",
+      "work_package_code": "01.06",
+      "name_vi": "Ống chờ thông gió",
+      "repeat_scope": "floor",
+      "sort_order": 12,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.13",
+      "work_package_code": "01.06",
+      "name_vi": "Thử áp cấp nước",
+      "repeat_scope": "floor",
+      "sort_order": 13,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": true,
+      "checklist": [
+        {
+          "name_vi": "Có biên bản thử áp theo yêu cầu thiết kế",
+          "required": true
+        }
+      ],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.06.14",
+      "work_package_code": "01.06",
+      "name_vi": "Kiểm tra điện âm",
+      "repeat_scope": "floor",
+      "sort_order": 14,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": true,
+      "checklist": [
+        {
+          "name_vi": "Kiểm tra hệ thống âm trước khi che khuất",
+          "required": true
+        }
+      ],
+      "material_categories": [
+        "electrical_cable",
+        "plastic_pipe"
+      ]
+    },
+    {
+      "code": "01.07.01",
+      "work_package_code": "01.07",
+      "name_vi": "Xử lý bề mặt",
+      "repeat_scope": "floor",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.07.02",
+      "work_package_code": "01.07",
+      "name_vi": "Gia cố lưới chống nứt",
+      "repeat_scope": "floor",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.07.03",
+      "work_package_code": "01.07",
+      "name_vi": "Tô tường trong",
+      "repeat_scope": "floor",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.07.04",
+      "work_package_code": "01.07",
+      "name_vi": "Tô tường ngoài",
+      "repeat_scope": "floor",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.07.05",
+      "work_package_code": "01.07",
+      "name_vi": "Tô cột dầm",
+      "repeat_scope": "floor",
+      "sort_order": 5,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.07.06",
+      "work_package_code": "01.07",
+      "name_vi": "Tô trần",
+      "repeat_scope": "floor",
+      "sort_order": 6,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "01.07.07",
+      "work_package_code": "01.07",
+      "name_vi": "Tô vách giáp ranh",
+      "repeat_scope": "floor",
+      "sort_order": 7,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "cement",
+        "sand"
+      ]
+    },
+    {
+      "code": "02.01.01",
+      "work_package_code": "02.01",
+      "name_vi": "Chống thấm WC",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.01.02",
+      "work_package_code": "02.01",
+      "name_vi": "Thử nước WC",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": true,
+      "checklist": [
+        {
+          "name_vi": "Có kết quả thử nước theo biện pháp thi công được duyệt",
+          "required": true
+        }
+      ],
+      "material_categories": [
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.02.01",
+      "work_package_code": "02.02",
+      "name_vi": "Chống thấm mái sân thượng ban công",
+      "repeat_scope": "zone",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.02.02",
+      "work_package_code": "02.02",
+      "name_vi": "Thử nước khu vực",
+      "repeat_scope": "zone",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.03.01",
+      "work_package_code": "02.03",
+      "name_vi": "Cán nền",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "tiling",
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.03.02",
+      "work_package_code": "02.03",
+      "name_vi": "Tạo độ dốc thoát nước",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "tiling",
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.03.03",
+      "work_package_code": "02.03",
+      "name_vi": "Lát nền",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": "m²",
+      "default_duration_days": null,
+      "requires_inspection": true,
+      "checklist": [
+        {
+          "name_vi": "Kiểm tra cao độ, độ phẳng, ron và hư hỏng bề mặt",
+          "required": true
+        }
+      ],
+      "material_categories": [
+        "tiling",
+        "other_material"
+      ],
+      "conditional_prerequisites": [
+        {
+          "when_room_types": [
+            "bathroom"
+          ],
+          "task_code": "02.01.02",
+          "location_mapping": "same_location",
+          "requires_approval": true
+        }
+      ]
+    },
+    {
+      "code": "02.03.04",
+      "work_package_code": "02.03",
+      "name_vi": "Ốp tường WC",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "tiling",
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.03.05",
+      "work_package_code": "02.03",
+      "name_vi": "Ốp tường bếp",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "tiling",
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.03.06",
+      "work_package_code": "02.03",
+      "name_vi": "Len chân tường",
+      "repeat_scope": "room",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "tiling",
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.03.07",
+      "work_package_code": "02.03",
+      "name_vi": "Sàn gỗ hoặc vinyl",
+      "repeat_scope": "room",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "tiling",
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.03.08",
+      "work_package_code": "02.03",
+      "name_vi": "Chà ron",
+      "repeat_scope": "room",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "tiling",
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.03.09",
+      "work_package_code": "02.03",
+      "name_vi": "Bảo vệ bề mặt",
+      "repeat_scope": "room",
+      "sort_order": 9,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "tiling",
+        "other_material"
+      ]
+    },
+    {
+      "code": "02.04.01",
+      "work_package_code": "02.04",
+      "name_vi": "Khung xương trần",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.04.02",
+      "work_package_code": "02.04",
+      "name_vi": "Trần thạch cao",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.04.03",
+      "work_package_code": "02.04",
+      "name_vi": "Trần chống ẩm",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.04.04",
+      "work_package_code": "02.04",
+      "name_vi": "Trần giật cấp",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.04.05",
+      "work_package_code": "02.04",
+      "name_vi": "Trần gỗ hoặc nhựa",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.04.06",
+      "work_package_code": "02.04",
+      "name_vi": "Hộp rèm khe sáng",
+      "repeat_scope": "room",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.04.07",
+      "work_package_code": "02.04",
+      "name_vi": "Ô thăm kỹ thuật",
+      "repeat_scope": "room",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.04.08",
+      "work_package_code": "02.04",
+      "name_vi": "Xử lý mối nối",
+      "repeat_scope": "room",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.05.01",
+      "work_package_code": "02.05",
+      "name_vi": "Xử lý bề mặt sơn",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "paint"
+      ]
+    },
+    {
+      "code": "02.05.02",
+      "work_package_code": "02.05",
+      "name_vi": "Bả matit",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "paint"
+      ]
+    },
+    {
+      "code": "02.05.03",
+      "work_package_code": "02.05",
+      "name_vi": "Chà nhám",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "paint"
+      ]
+    },
+    {
+      "code": "02.05.04",
+      "work_package_code": "02.05",
+      "name_vi": "Sơn lót",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "paint"
+      ]
+    },
+    {
+      "code": "02.05.05",
+      "work_package_code": "02.05",
+      "name_vi": "Sơn phủ",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "paint"
+      ]
+    },
+    {
+      "code": "02.05.06",
+      "work_package_code": "02.05",
+      "name_vi": "Sơn trần",
+      "repeat_scope": "room",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "paint"
+      ]
+    },
+    {
+      "code": "02.05.07",
+      "work_package_code": "02.05",
+      "name_vi": "Sơn hiệu ứng",
+      "repeat_scope": "room",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "paint"
+      ]
+    },
+    {
+      "code": "02.05.08",
+      "work_package_code": "02.05",
+      "name_vi": "Dặm vá",
+      "repeat_scope": "room",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "paint"
+      ]
+    },
+    {
+      "code": "02.06.01",
+      "work_package_code": "02.06",
+      "name_vi": "Cửa đi",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "door"
+      ]
+    },
+    {
+      "code": "02.06.02",
+      "work_package_code": "02.06",
+      "name_vi": "Cửa sổ",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "door"
+      ]
+    },
+    {
+      "code": "02.06.03",
+      "work_package_code": "02.06",
+      "name_vi": "Vách kính",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "door"
+      ]
+    },
+    {
+      "code": "02.06.04",
+      "work_package_code": "02.06",
+      "name_vi": "Khóa và phụ kiện",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "door"
+      ]
+    },
+    {
+      "code": "02.07.01",
+      "work_package_code": "02.07",
+      "name_vi": "Đá cầu thang",
+      "repeat_scope": "floor",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.07.02",
+      "work_package_code": "02.07",
+      "name_vi": "Ngưỡng cửa",
+      "repeat_scope": "floor",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.07.03",
+      "work_package_code": "02.07",
+      "name_vi": "Lan can cầu thang",
+      "repeat_scope": "floor",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.07.04",
+      "work_package_code": "02.07",
+      "name_vi": "Tay vịn",
+      "repeat_scope": "floor",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.07.05",
+      "work_package_code": "02.07",
+      "name_vi": "Lan can ban công",
+      "repeat_scope": "floor",
+      "sort_order": 5,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.07.06",
+      "work_package_code": "02.07",
+      "name_vi": "Khung bảo vệ",
+      "repeat_scope": "floor",
+      "sort_order": 6,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.08.01",
+      "work_package_code": "02.08",
+      "name_vi": "Công tắc",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_lighting",
+        "electrical_cable"
+      ]
+    },
+    {
+      "code": "02.08.02",
+      "work_package_code": "02.08",
+      "name_vi": "Ổ cắm",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_lighting",
+        "electrical_cable"
+      ]
+    },
+    {
+      "code": "02.08.03",
+      "work_package_code": "02.08",
+      "name_vi": "Đèn chiếu sáng",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_lighting",
+        "electrical_cable"
+      ]
+    },
+    {
+      "code": "02.08.04",
+      "work_package_code": "02.08",
+      "name_vi": "Quạt thông gió",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_lighting",
+        "electrical_cable"
+      ]
+    },
+    {
+      "code": "02.08.05",
+      "work_package_code": "02.08",
+      "name_vi": "Kiểm tra điện",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_lighting",
+        "electrical_cable"
+      ]
+    },
+    {
+      "code": "02.09.01",
+      "work_package_code": "02.09",
+      "name_vi": "Tủ điện tầng",
+      "repeat_scope": "floor",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_lighting",
+        "electrical_cable"
+      ]
+    },
+    {
+      "code": "02.09.02",
+      "work_package_code": "02.09",
+      "name_vi": "Thiết bị bảo vệ",
+      "repeat_scope": "floor",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "electrical_lighting",
+        "electrical_cable"
+      ]
+    },
+    {
+      "code": "02.10.01",
+      "work_package_code": "02.10",
+      "name_vi": "Bồn cầu",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.10.02",
+      "work_package_code": "02.10",
+      "name_vi": "Lavabo",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.10.03",
+      "work_package_code": "02.10",
+      "name_vi": "Vòi lavabo",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.10.04",
+      "work_package_code": "02.10",
+      "name_vi": "Sen tắm",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.10.05",
+      "work_package_code": "02.10",
+      "name_vi": "Phễu thoát sàn",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.10.06",
+      "work_package_code": "02.10",
+      "name_vi": "Vách kính tắm",
+      "repeat_scope": "room",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.10.07",
+      "work_package_code": "02.10",
+      "name_vi": "Phụ kiện WC",
+      "repeat_scope": "room",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.10.08",
+      "work_package_code": "02.10",
+      "name_vi": "Bình nóng lạnh",
+      "repeat_scope": "room",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.10.09",
+      "work_package_code": "02.10",
+      "name_vi": "Kiểm tra cấp thoát nước",
+      "repeat_scope": "room",
+      "sort_order": 9,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.11.01",
+      "work_package_code": "02.11",
+      "name_vi": "Lắp điều hòa",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.11.02",
+      "work_package_code": "02.11",
+      "name_vi": "Kiểm tra vận hành điều hòa",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.12.01",
+      "work_package_code": "02.12",
+      "name_vi": "Hoàn thiện mặt tiền",
+      "repeat_scope": "zone",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "exterior",
+        "yard",
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.12.02",
+      "work_package_code": "02.12",
+      "name_vi": "Mái che",
+      "repeat_scope": "zone",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "exterior",
+        "yard",
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.12.03",
+      "work_package_code": "02.12",
+      "name_vi": "Lợp mái",
+      "repeat_scope": "zone",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "exterior",
+        "yard",
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": [
+        "roofing"
+      ]
+    },
+    {
+      "code": "02.12.04",
+      "work_package_code": "02.12",
+      "name_vi": "Lát sân",
+      "repeat_scope": "zone",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "exterior",
+        "yard",
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.12.05",
+      "work_package_code": "02.12",
+      "name_vi": "Tường rào",
+      "repeat_scope": "zone",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "exterior",
+        "yard",
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.12.06",
+      "work_package_code": "02.12",
+      "name_vi": "Cổng",
+      "repeat_scope": "zone",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "exterior",
+        "yard",
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.12.07",
+      "work_package_code": "02.12",
+      "name_vi": "Bồn cây",
+      "repeat_scope": "zone",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "exterior",
+        "yard",
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.12.08",
+      "work_package_code": "02.12",
+      "name_vi": "Thoát nước ngoài nhà",
+      "repeat_scope": "zone",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "exterior",
+        "yard",
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "02.12.09",
+      "work_package_code": "02.12",
+      "name_vi": "Cảnh quan",
+      "repeat_scope": "zone",
+      "sort_order": 9,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [
+        "exterior",
+        "yard",
+        "roof",
+        "terrace",
+        "balcony"
+      ],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.01.01",
+      "work_package_code": "03.01",
+      "name_vi": "Chốt thiết kế nội thất",
+      "repeat_scope": "project",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.01.02",
+      "work_package_code": "03.01",
+      "name_vi": "Chốt vật liệu",
+      "repeat_scope": "project",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.01.03",
+      "work_package_code": "03.01",
+      "name_vi": "Đo đạc",
+      "repeat_scope": "project",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.01.04",
+      "work_package_code": "03.01",
+      "name_vi": "Bản vẽ sản xuất",
+      "repeat_scope": "project",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.01.05",
+      "work_package_code": "03.01",
+      "name_vi": "Báo giá hợp đồng",
+      "repeat_scope": "project",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.01.06",
+      "work_package_code": "03.01",
+      "name_vi": "Sản xuất tại xưởng",
+      "repeat_scope": "project",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.01.07",
+      "work_package_code": "03.01",
+      "name_vi": "Kiểm tra trước giao",
+      "repeat_scope": "project",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.01",
+      "work_package_code": "03.02",
+      "name_vi": "Tủ bếp dưới",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": "m",
+      "default_duration_days": null,
+      "requires_inspection": true,
+      "checklist": [
+        {
+          "name_vi": "Kiểm tra kích thước và liên kết theo bản vẽ sản xuất",
+          "required": true
+        }
+      ],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.02",
+      "work_package_code": "03.02",
+      "name_vi": "Tủ bếp trên",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.03",
+      "work_package_code": "03.02",
+      "name_vi": "Tủ bếp cao",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.04",
+      "work_package_code": "03.02",
+      "name_vi": "Đảo bếp",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.05",
+      "work_package_code": "03.02",
+      "name_vi": "Mặt đá bếp",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.06",
+      "work_package_code": "03.02",
+      "name_vi": "Tủ quần áo",
+      "repeat_scope": "room",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bedroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.07",
+      "work_package_code": "03.02",
+      "name_vi": "Tủ giày",
+      "repeat_scope": "room",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.08",
+      "work_package_code": "03.02",
+      "name_vi": "Kệ TV",
+      "repeat_scope": "room",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "living_room"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.09",
+      "work_package_code": "03.02",
+      "name_vi": "Tủ trang trí",
+      "repeat_scope": "room",
+      "sort_order": 9,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.10",
+      "work_package_code": "03.02",
+      "name_vi": "Tủ sách",
+      "repeat_scope": "room",
+      "sort_order": 10,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.11",
+      "work_package_code": "03.02",
+      "name_vi": "Bàn làm việc cố định",
+      "repeat_scope": "room",
+      "sort_order": 11,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.12",
+      "work_package_code": "03.02",
+      "name_vi": "Tủ lavabo",
+      "repeat_scope": "room",
+      "sort_order": 12,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bathroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.13",
+      "work_package_code": "03.02",
+      "name_vi": "Tủ kho",
+      "repeat_scope": "room",
+      "sort_order": 13,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.14",
+      "work_package_code": "03.02",
+      "name_vi": "Vách trang trí",
+      "repeat_scope": "room",
+      "sort_order": 14,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.02.15",
+      "work_package_code": "03.02",
+      "name_vi": "Bàn thờ",
+      "repeat_scope": "room",
+      "sort_order": 15,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "worship_room"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.01",
+      "work_package_code": "03.03",
+      "name_vi": "Sofa",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "living_room"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.02",
+      "work_package_code": "03.03",
+      "name_vi": "Bàn trà",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "living_room"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.03",
+      "work_package_code": "03.03",
+      "name_vi": "Ghế thư giãn",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.04",
+      "work_package_code": "03.03",
+      "name_vi": "Bàn ăn",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "dining_room",
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.05",
+      "work_package_code": "03.03",
+      "name_vi": "Ghế ăn",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "dining_room",
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.06",
+      "work_package_code": "03.03",
+      "name_vi": "Giường ngủ",
+      "repeat_scope": "room",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bedroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.07",
+      "work_package_code": "03.03",
+      "name_vi": "Nệm",
+      "repeat_scope": "room",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bedroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.08",
+      "work_package_code": "03.03",
+      "name_vi": "Tab đầu giường",
+      "repeat_scope": "room",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bedroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.09",
+      "work_package_code": "03.03",
+      "name_vi": "Bàn trang điểm",
+      "repeat_scope": "room",
+      "sort_order": 9,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "bedroom"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.10",
+      "work_package_code": "03.03",
+      "name_vi": "Bàn làm việc",
+      "repeat_scope": "room",
+      "sort_order": 10,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.11",
+      "work_package_code": "03.03",
+      "name_vi": "Ghế làm việc",
+      "repeat_scope": "room",
+      "sort_order": 11,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.03.12",
+      "work_package_code": "03.03",
+      "name_vi": "Tủ kệ di động",
+      "repeat_scope": "room",
+      "sort_order": 12,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.04.01",
+      "work_package_code": "03.04",
+      "name_vi": "Bếp từ hoặc gas",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.04.02",
+      "work_package_code": "03.04",
+      "name_vi": "Máy hút mùi",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.04.03",
+      "work_package_code": "03.04",
+      "name_vi": "Máy rửa chén",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.04.04",
+      "work_package_code": "03.04",
+      "name_vi": "Lò nướng",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.04.05",
+      "work_package_code": "03.04",
+      "name_vi": "Lò vi sóng",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.04.06",
+      "work_package_code": "03.04",
+      "name_vi": "Chậu rửa",
+      "repeat_scope": "room",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.04.07",
+      "work_package_code": "03.04",
+      "name_vi": "Vòi rửa chén",
+      "repeat_scope": "room",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.04.08",
+      "work_package_code": "03.04",
+      "name_vi": "Máy lọc nước",
+      "repeat_scope": "room",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.04.09",
+      "work_package_code": "03.04",
+      "name_vi": "Phụ kiện tủ bếp",
+      "repeat_scope": "room",
+      "sort_order": 9,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.05.01",
+      "work_package_code": "03.05",
+      "name_vi": "Tủ lạnh",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "kitchen"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.05.02",
+      "work_package_code": "03.05",
+      "name_vi": "Máy giặt",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "laundry"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.05.03",
+      "work_package_code": "03.05",
+      "name_vi": "Máy sấy",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [
+        "laundry"
+      ],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.05.04",
+      "work_package_code": "03.05",
+      "name_vi": "Tivi",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.05.05",
+      "work_package_code": "03.05",
+      "name_vi": "Máy lọc không khí",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.05.06",
+      "work_package_code": "03.05",
+      "name_vi": "Robot hút bụi",
+      "repeat_scope": "room",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.06.01",
+      "work_package_code": "03.06",
+      "name_vi": "Rèm cửa",
+      "repeat_scope": "room",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.06.02",
+      "work_package_code": "03.06",
+      "name_vi": "Thảm",
+      "repeat_scope": "room",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.06.03",
+      "work_package_code": "03.06",
+      "name_vi": "Đèn trang trí",
+      "repeat_scope": "room",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.06.04",
+      "work_package_code": "03.06",
+      "name_vi": "Tranh",
+      "repeat_scope": "room",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.06.05",
+      "work_package_code": "03.06",
+      "name_vi": "Gương",
+      "repeat_scope": "room",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.06.06",
+      "work_package_code": "03.06",
+      "name_vi": "Cây xanh",
+      "repeat_scope": "room",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.06.07",
+      "work_package_code": "03.06",
+      "name_vi": "Giấy dán tường",
+      "repeat_scope": "room",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.06.08",
+      "work_package_code": "03.06",
+      "name_vi": "Phụ kiện decor",
+      "repeat_scope": "room",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.01",
+      "work_package_code": "03.07",
+      "name_vi": "Camera",
+      "repeat_scope": "project",
+      "sort_order": 1,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.02",
+      "work_package_code": "03.07",
+      "name_vi": "Khóa thông minh",
+      "repeat_scope": "project",
+      "sort_order": 2,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.03",
+      "work_package_code": "03.07",
+      "name_vi": "Chuông cửa",
+      "repeat_scope": "project",
+      "sort_order": 3,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.04",
+      "work_package_code": "03.07",
+      "name_vi": "Công tắc thông minh",
+      "repeat_scope": "project",
+      "sort_order": 4,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.05",
+      "work_package_code": "03.07",
+      "name_vi": "Cảm biến chuyển động",
+      "repeat_scope": "project",
+      "sort_order": 5,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.06",
+      "work_package_code": "03.07",
+      "name_vi": "Cảm biến khói",
+      "repeat_scope": "project",
+      "sort_order": 6,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.07",
+      "work_package_code": "03.07",
+      "name_vi": "Cảm biến rò nước",
+      "repeat_scope": "project",
+      "sort_order": 7,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.08",
+      "work_package_code": "03.07",
+      "name_vi": "Rèm tự động",
+      "repeat_scope": "project",
+      "sort_order": 8,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.09",
+      "work_package_code": "03.07",
+      "name_vi": "Bộ điều khiển",
+      "repeat_scope": "project",
+      "sort_order": 9,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "03.07.10",
+      "work_package_code": "03.07",
+      "name_vi": "Wifi Mesh",
+      "repeat_scope": "project",
+      "sort_order": 10,
+      "is_optional": true,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.01",
+      "work_package_code": "04.01",
+      "name_vi": "Kiểm tra công trình",
+      "repeat_scope": "project",
+      "sort_order": 1,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.02",
+      "work_package_code": "04.01",
+      "name_vi": "Lập punch list",
+      "repeat_scope": "project",
+      "sort_order": 2,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.03",
+      "work_package_code": "04.01",
+      "name_vi": "Khắc phục lỗi",
+      "repeat_scope": "project",
+      "sort_order": 3,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.04",
+      "work_package_code": "04.01",
+      "name_vi": "Nghiệm thu cuối",
+      "repeat_scope": "project",
+      "sort_order": 4,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": true,
+      "checklist": [
+        {
+          "name_vi": "Có biên bản nghiệm thu và danh sách lỗi đã xử lý",
+          "required": true
+        }
+      ],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.05",
+      "work_package_code": "04.01",
+      "name_vi": "Bàn giao hồ sơ",
+      "repeat_scope": "project",
+      "sort_order": 5,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.06",
+      "work_package_code": "04.01",
+      "name_vi": "Tài liệu thiết bị",
+      "repeat_scope": "project",
+      "sort_order": 6,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.07",
+      "work_package_code": "04.01",
+      "name_vi": "Thông tin bảo hành",
+      "repeat_scope": "project",
+      "sort_order": 7,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.08",
+      "work_package_code": "04.01",
+      "name_vi": "Quyết toán",
+      "repeat_scope": "project",
+      "sort_order": 8,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.09",
+      "work_package_code": "04.01",
+      "name_vi": "Thủ tục hoàn công",
+      "repeat_scope": "project",
+      "sort_order": 9,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.10",
+      "work_package_code": "04.01",
+      "name_vi": "Chuyển vào ở",
+      "repeat_scope": "project",
+      "sort_order": 10,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.11",
+      "work_package_code": "04.01",
+      "name_vi": "Theo dõi bảo hành",
+      "repeat_scope": "project",
+      "sort_order": 11,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    },
+    {
+      "code": "04.01.12",
+      "work_package_code": "04.01",
+      "name_vi": "Kế hoạch bảo trì",
+      "repeat_scope": "project",
+      "sort_order": 12,
+      "is_optional": false,
+      "requires_all": [],
+      "room_types": [],
+      "zone_types": [],
+      "unit": null,
+      "default_duration_days": null,
+      "requires_inspection": false,
+      "checklist": [],
+      "material_categories": []
+    }
+  ],
+  "dependencies": [
+    {
+      "predecessor_code": "01.03.04",
+      "successor_code": "01.03.07",
+      "type": "FS",
+      "location_mapping": "same_location",
+      "lag_days": null
+    },
+    {
+      "predecessor_code": "01.03.05",
+      "successor_code": "01.03.07",
+      "type": "FS",
+      "location_mapping": "same_location",
+      "lag_days": null
+    },
+    {
+      "predecessor_code": "01.03.06",
+      "successor_code": "01.03.07",
+      "type": "FS",
+      "location_mapping": "same_location",
+      "lag_days": null
+    },
+    {
+      "predecessor_code": "01.03.07",
+      "successor_code": "01.03.08",
+      "type": "FS",
+      "location_mapping": "same_location",
+      "lag_days": null
+    },
+    {
+      "predecessor_code": "01.03.08",
+      "successor_code": "01.03.10",
+      "type": "FS",
+      "location_mapping": "same_location",
+      "lag_days": null
+    },
+    {
+      "predecessor_code": "02.01.01",
+      "successor_code": "02.01.02",
+      "type": "FS",
+      "location_mapping": "same_location",
+      "lag_days": null
+    },
+    {
+      "predecessor_code": "02.05.04",
+      "successor_code": "02.05.05",
+      "type": "FS",
+      "location_mapping": "same_location",
+      "lag_days": null
+    }
+  ]
+}

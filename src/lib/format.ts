@@ -57,6 +57,13 @@ export function formatWeeksRemaining(weeks: number): string {
   return `khoảng ${months} tháng`;
 }
 
+export function formatTime(ms: number): string {
+  return new Date(ms).toLocaleTimeString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export function timeGreeting(): string {
   const h = new Date().getHours();
   if (h < 11) return "Chào buổi sáng! 👋";

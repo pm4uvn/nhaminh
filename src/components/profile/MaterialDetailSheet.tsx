@@ -5,6 +5,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
+import { PhotoLightbox } from "@/components/ui/PhotoLightbox";
 import { formatCurrency } from "@/lib/format";
 import { MATERIAL_STATUS_META } from "@/lib/meta";
 import { useAppStore } from "@/lib/store";
@@ -25,6 +26,7 @@ export function MaterialDetailSheet({
   const updateMaterial = useAppStore((s) => s.updateMaterial);
   const deleteMaterial = useAppStore((s) => s.deleteMaterial);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   if (!material) return null;
 
@@ -33,8 +35,20 @@ export function MaterialDetailSheet({
       <Sheet open={!!material} onClose={onClose} title="Chi tiết vật liệu">
         <div className="pt-1 space-y-5">
           <div className="h-44 rounded-2xl overflow-hidden">
-            <PhotoPlaceholder seed={material.photoSeed} src={material.photoUrl} className="h-full w-full" iconSize={28} />
+            <PhotoPlaceholder
+              seed={material.photoSeed}
+              src={material.photoUrl}
+              className="h-full w-full"
+              iconSize={28}
+              onExpand={material.photoUrl ? () => setLightboxOpen(true) : undefined}
+            />
           </div>
+
+          <PhotoLightbox
+            src={material.photoUrl}
+            open={lightboxOpen}
+            onClose={() => setLightboxOpen(false)}
+          />
 
           <div>
             <p className="text-[16px] font-semibold">{material.name}</p>

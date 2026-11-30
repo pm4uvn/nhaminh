@@ -1,5 +1,6 @@
 "use client";
 
+import { TrendingUp } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { ProgressCard } from "@/components/dashboard/ProgressCard";
@@ -7,13 +8,13 @@ import { BudgetSummary } from "@/components/dashboard/BudgetSummary";
 import { TaskListCard } from "@/components/dashboard/TaskListCard";
 import { IssueBanner } from "@/components/dashboard/IssueBanner";
 import { QuickActionsRow } from "@/components/dashboard/QuickActionsRow";
-import { WeatherCard } from "@/components/weather/WeatherCard";
+import { TodayCard } from "@/components/dashboard/TodayCard";
 import { BudgetPaceBanner } from "@/components/dashboard/BudgetPaceBanner";
 import { PaymentReminderBanner } from "@/components/dashboard/PaymentReminderBanner";
-import { LunarDateCard } from "@/components/calendar/LunarDateCard";
-import { AssistantEntryCard } from "@/components/assistant/AssistantEntryCard";
 import { MonthlyRecapEntryCard } from "@/components/recap/MonthlyRecapEntryCard";
 import { EvidenceEntryCard } from "@/components/evidence/EvidenceEntryCard";
+import { CommunityEntryCard } from "@/components/community/CommunityEntryCard";
+import { ShortcutTile } from "@/components/dashboard/ShortcutTile";
 
 export default function HomePage() {
   const homeProfile = useAppStore((s) => s.homeProfile);
@@ -32,17 +33,31 @@ export default function HomePage() {
       <DashboardHeader homeName={homeProfile?.name ?? "Nhà của tôi"} />
 
       <div className="px-5 space-y-4">
-        <AssistantEntryCard />
-        <LunarDateCard />
+        <TodayCard />
         <ProgressCard stages={stages} startDate={homeProfile?.startDate} />
-        <EvidenceEntryCard count={evidenceRecords.reduce((sum, e) => sum + e.pins.length, 0)} />
-        <WeatherCard />
         <BudgetSummary budget={homeProfile?.budget ?? 0} expenses={expenses} />
         <BudgetPaceBanner stages={stages} budget={homeProfile?.budget ?? 0} expenses={expenses} />
         <PaymentReminderBanner stages={stages} budget={homeProfile?.budget ?? 0} />
         <IssueBanner count={unresolvedIssues} />
         <TaskListCard tasks={tasks} />
-        <MonthlyRecapEntryCard />
+
+        <div>
+          <h2 className="text-[15px] font-semibold mb-2 px-1">Khám phá thêm</h2>
+          <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-5 px-5 pb-1">
+            <EvidenceEntryCard
+              variant="tile"
+              count={evidenceRecords.reduce((sum, e) => sum + e.pins.length, 0)}
+            />
+            <MonthlyRecapEntryCard variant="tile" />
+            <CommunityEntryCard variant="tile" />
+            <ShortcutTile
+              href="/prices"
+              icon={TrendingUp}
+              label="Bảng giá VLXD"
+              tone="bg-terracotta/15 text-terracotta"
+            />
+          </div>
+        </div>
 
         <div>
           <h2 className="text-[15px] font-semibold mb-2 px-1">Thao tác nhanh</h2>

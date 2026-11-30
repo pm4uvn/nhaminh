@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Badge } from "@/components/ui/Badge";
 import { PhotoPinEditor } from "./PhotoPinEditor";
+import { PhotoLightbox } from "@/components/ui/PhotoLightbox";
 import { CHECKPOINT_META } from "@/lib/checkpoints";
 import { useAppStore } from "@/lib/store";
-import { EvidenceRecord, PhotoPin, Room } from "@/lib/types";
+import { EvidenceRecord, Floor, PhotoPin, Room } from "@/lib/types";
+import { floorRoomLabel } from "@/lib/room-plan";
 import { formatDate } from "@/lib/format";
 import { notify } from "@/lib/toast";
 import { Trash2, UserCheck } from "lucide-react";
@@ -17,22 +19,25 @@ import { cn } from "@/lib/utils";
 export function EvidenceDetailSheet({
   record,
   room,
+  floors = [],
   onClose,
 }: {
   record: EvidenceRecord | null;
   room?: Room;
+  floors?: Floor[];
   onClose: () => void;
 }) {
   const deleteEvidenceRecord = useAppStore((s) => s.deleteEvidenceRecord);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [selectedPin, setSelectedPin] = useState<PhotoPin | null>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   if (!record) return null;
   const meta = CHECKPOINT_META[record.checkpointType];
 
   return (
     <>
-      <Sheet open={!!record} onClose={onClose} title={room?.name ?? "Chưa gắn phòng"}>
+      <Sheet open={!!record} onClose={onClose} title={floorRoomLabel(room, floors)}>
         <div className="pt-1 space-y-4">
           <div className="flex items-center gap-2">
             <Badge tone="primary">{meta.label}</Badge>
@@ -45,9 +50,16 @@ export function EvidenceDetailSheet({
             pins={record.pins}
             readOnly
             onSelectPin={setSelectedPin}
+            onExpand={record.photoUrl ? () => setLightboxOpen(true) : undefined}
             className="h-56"
           />
           <p className="text-xs text-text-secondary -mt-2">Chạm vào ghim số để xem chi tiết.</p>
+
+          <PhotoLightbox
+            src={record.photoUrl}
+            open={lightboxOpen}
+            onClose={() => setLightboxOpen(false)}
+          />
 
           {selectedPin && (
             <div className="rounded-2xl bg-primary-light p-3.5">

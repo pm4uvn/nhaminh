@@ -7,7 +7,7 @@ import {
   FileCheck2,
   ShieldCheck,
   Sofa,
-  Sparkles,
+  PaintRoller,
   MoreHorizontal,
   LucideIcon,
   ClipboardList,
@@ -33,7 +33,7 @@ export const EXPENSE_CATEGORIES: {
   { value: "mong", label: "Phần móng", icon: Building2 },
   { value: "tho", label: "Phần thô", icon: Blocks },
   { value: "dien_nuoc", label: "Điện nước", icon: Droplets },
-  { value: "hoan_thien", label: "Hoàn thiện", icon: Sparkles },
+  { value: "hoan_thien", label: "Hoàn thiện", icon: PaintRoller },
   { value: "noi_that", label: "Nội thất", icon: Sofa },
   { value: "khac", label: "Khác", icon: MoreHorizontal },
 ];
@@ -99,3 +99,16 @@ export const STAGE_STATUS_META: Record<
   doing: { label: "Đang thực hiện", tone: "primary" },
   done: { label: "Hoàn thành", tone: "success" },
 };
+
+/** Khu vực chung không thuộc 1 phòng cụ thể (không gắn vào 1 tầng trong kế
+ * hoạch nhà) — gợi ý nhanh để khỏi gõ tay ở Nhật ký/Bằng chứng. */
+export const COMMON_AREA_PRESETS = [
+  "Mặt tiền",
+  "Cầu thang",
+  "Lan can",
+  "Sân thượng",
+  "Hành lang",
+  "Mái",
+  "Sân vườn",
+  "Cổng / Hàng rào",
+];

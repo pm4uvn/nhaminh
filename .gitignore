@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tài liệu cá nhân, không phải tài sản dự án
+*.pdf

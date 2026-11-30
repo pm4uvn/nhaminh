@@ -10,6 +10,7 @@ export function PhotoPinEditor({
   pins,
   onAddPin,
   onSelectPin,
+  onExpand,
   readOnly,
   className,
 }: {
@@ -18,6 +19,7 @@ export function PhotoPinEditor({
   pins: PhotoPin[];
   onAddPin?: (x: number, y: number) => void;
   onSelectPin?: (pin: PhotoPin) => void;
+  onExpand?: () => void;
   readOnly?: boolean;
   className?: string;
 }) {
@@ -38,7 +40,13 @@ export function PhotoPinEditor({
         className
       )}
     >
-      <PhotoPlaceholder src={photoUrl} seed={photoSeed} className="w-full h-full" iconSize={28} />
+      <PhotoPlaceholder
+        src={photoUrl}
+        seed={photoSeed}
+        className="w-full h-full"
+        iconSize={28}
+        onExpand={onExpand}
+      />
 
       {pins.map((pin, i) => (
         <button

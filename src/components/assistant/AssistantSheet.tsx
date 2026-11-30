@@ -6,6 +6,10 @@ import { Sheet } from "@/components/ui/Sheet";
 import { Button } from "@/components/ui/Button";
 import { useAppStore } from "@/lib/store";
 import { useGeminiKeyStore } from "@/lib/gemini-key-store";
+import { useGeminiModelStore } from "@/lib/gemini-model-store";
+import { GEMINI_MODELS } from "@/lib/gemini-models";
+import { useAssistantToneStore } from "@/lib/assistant-tone-store";
+import { ASSISTANT_TONES } from "@/lib/assistant-tone";
 import { buildAssistantContext } from "@/lib/assistant-context";
 import { useSpeechRecognition } from "@/lib/speech-recognition";
 import { isSpeechSynthesisSupported, speak, stopSpeaking } from "@/lib/text-to-speech";
@@ -39,11 +43,19 @@ export function AssistantSheet({ open, onClose }: { open: boolean; onClose: () =
   const documents = useAppStore((s) => s.documents);
   const materials = useAppStore((s) => s.materials);
   const contacts = useAppStore((s) => s.contacts);
+  const contractRecords = useAppStore((s) => s.contractRecords);
   const rooms = useAppStore((s) => s.rooms);
   const evidenceRecords = useAppStore((s) => s.evidenceRecords);
+  const floors = useAppStore((s) => s.floors);
+  const projectCharter = useAppStore((s) => s.projectCharter);
+  const bankAccounts = useAppStore((s) => s.bankAccounts);
   const onboardingDone = useAppStore((s) => s.onboardingDone);
 
   const geminiApiKey = useGeminiKeyStore((s) => s.apiKey);
+  const geminiModel = useGeminiModelStore((s) => s.selectedModel);
+  const setGeminiModel = useGeminiModelStore((s) => s.setSelectedModel);
+  const assistantTone = useAssistantToneStore((s) => s.tone);
+  const setAssistantTone = useAssistantToneStore((s) => s.setTone);
 
   const [messages, setMessages] = useState<Message[]>([GREETING]);
   const [input, setInput] = useState("");
@@ -81,14 +93,24 @@ export function AssistantSheet({ open, onClose }: { open: boolean; onClose: () =
         materials,
         tasks,
         contacts,
+        contractRecords,
         rooms,
+        floors,
         evidenceRecords,
+        projectCharter,
+        bankAccounts,
       });
 
       const res = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, context, apiKey: geminiApiKey }),
+        body: JSON.stringify({
+          question,
+          context,
+          apiKey: geminiApiKey,
+          model: geminiModel,
+          tone: assistantTone,
+        }),
       });
       const data = await res.json();
 
@@ -124,8 +146,36 @@ export function AssistantSheet({ open, onClose }: { open: boolean; onClose: () =
   return (
     <Sheet open={open} onClose={onClose} title="Trợ lý nhà bạn" className="sm:max-w-lg">
       <div className="flex flex-col h-[70vh]">
-        {isSpeechSynthesisSupported() && (
-          <div className="flex justify-end mb-2">
+        <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+          <div className="flex items-center gap-1.5">
+            <select
+              value={geminiModel ?? ""}
+              onChange={(e) => setGeminiModel(e.target.value || undefined)}
+              aria-label="Chọn model"
+              className="text-xs font-medium pl-2.5 pr-1.5 py-1 rounded-full bg-surface-2 text-text-secondary border-none focus:outline-none focus:ring-2 focus:ring-primary/40"
+            >
+              <option value="">Model: Tự động</option>
+              {GEMINI_MODELS.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+            <select
+              value={assistantTone}
+              onChange={(e) => setAssistantTone(e.target.value as (typeof ASSISTANT_TONES)[number]["id"])}
+              aria-label="Chọn giọng điệu"
+              className="text-xs font-medium pl-2.5 pr-1.5 py-1 rounded-full bg-surface-2 text-text-secondary border-none focus:outline-none focus:ring-2 focus:ring-primary/40"
+            >
+              {ASSISTANT_TONES.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {isSpeechSynthesisSupported() && (
             <button
               onClick={() => {
                 if (autoSpeak) stopSpeaking();
@@ -139,8 +189,8 @@ export function AssistantSheet({ open, onClose }: { open: boolean; onClose: () =
               {autoSpeak ? <Volume2 size={13} /> : <VolumeX size={13} />}
               Đọc to câu trả lời
             </button>
-          </div>
-        )}
+          )}
+        </div>
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto space-y-3 pr-1 -mr-1">
           {messages.map((m, i) => (

@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Phone, Pencil, Plus, Trash2, User } from "lucide-react";
+import { Landmark, Phone, Pencil, Plus, QrCode, Trash2, User } from "lucide-react";
 import { Sheet } from "@/components/ui/Sheet";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { StarRating, averageRating } from "./StarRating";
 import { ReviewFormSheet } from "./ReviewFormSheet";
+import { InviteContractorSheet } from "./InviteContractorSheet";
 import { useAppStore } from "@/lib/store";
+import { useAuthStore } from "@/lib/auth-store";
 import { Contact } from "@/lib/types";
 import { formatDate } from "@/lib/format";
 import { notify } from "@/lib/toast";
@@ -24,10 +26,12 @@ export function ContactDetailSheet({
   const stages = useAppStore((s) => s.stages);
   const deleteContact = useAppStore((s) => s.deleteContact);
   const deleteContactReview = useAppStore((s) => s.deleteContactReview);
+  const authUser = useAuthStore((s) => s.user);
 
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmDeleteReview, setConfirmDeleteReview] = useState<string | null>(null);
   const [reviewFormOpen, setReviewFormOpen] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
 
   if (!contact) return null;
   const avg = averageRating(contact.reviews);
@@ -53,6 +57,47 @@ export function ContactDetailSheet({
             >
               <Phone size={16} className="text-primary" /> {contact.phone}
             </a>
+          )}
+
+          {contact.bankName && contact.bankAccountNumber && (
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard
+                  .writeText(contact.bankAccountNumber!)
+                  .then(() => notify.success("Đã sao chép số tài khoản"))
+                  .catch(() => {});
+              }}
+              className="w-full flex items-center gap-2.5 rounded-2xl bg-surface-2 px-4 py-3 text-left"
+            >
+              <Landmark size={16} className="text-primary shrink-0" />
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-text-primary truncate">
+                  {contact.bankName} · {contact.bankAccountNumber}
+                </p>
+                {contact.bankAccountHolder && (
+                  <p className="text-xs text-text-secondary truncate">
+                    {contact.bankAccountHolder}
+                  </p>
+                )}
+              </div>
+            </button>
+          )}
+
+          {authUser && (
+            <button
+              type="button"
+              onClick={() => setInviteOpen(true)}
+              className="w-full flex items-center gap-2.5 rounded-2xl bg-primary-light px-4 py-3 text-left"
+            >
+              <QrCode size={16} className="text-primary-dark shrink-0" />
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-primary-dark">Mời quét mã tham gia</p>
+                <p className="text-xs text-primary-dark/70">
+                  Tự xem tiến độ, thêm được Nhật ký/Bằng chứng cho nhà này
+                </p>
+              </div>
+            </button>
           )}
 
           <div className="rounded-2xl bg-surface-2 p-4 flex items-center justify-between">
@@ -115,6 +160,8 @@ export function ContactDetailSheet({
         onClose={() => setReviewFormOpen(false)}
         contactId={contact.id}
       />
+
+      <InviteContractorSheet contact={inviteOpen ? contact : null} onClose={() => setInviteOpen(false)} />
 
       <ConfirmDialog
         open={confirmDelete}

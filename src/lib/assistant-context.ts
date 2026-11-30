@@ -18,7 +18,18 @@ import { STAGE_STATUS_META } from "./meta";
  * ngữ cảnh (context) cho trợ lý — không gửi thông tin định danh không cần
  * thiết (vị trí nhà, địa chỉ cụ thể) lên bên thứ ba.
  */
-export function buildAssistantContext(state: AppState): string {
+type AssistantContextInput = Omit<
+  AppState,
+  | "wbsProject"
+  | "wbsLocations"
+  | "wbsTasks"
+  | "wbsTaskDependencies"
+  | "wbsTaskChecklists"
+  | "wbsTaskMaterials"
+  | "wbsTaskExclusions"
+>;
+
+export function buildAssistantContext(state: AssistantContextInput): string {
   const { homeProfile, stages, expenses, journal, tasks } = state;
   const budget = homeProfile?.budget ?? 0;
   const lines: string[] = [];

@@ -1,0 +1,183 @@
+{
+  "adapters": [
+    {
+      "source_file": "NhaMinh_Asphalt_Supabase_Import.sql",
+      "namespace": "asphalt",
+      "primary_view": "v_asphalt_price_database",
+      "other_views": [
+        "v_asphalt_price_per_ton"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Bitumen_Emulsion_Supabase_Import.sql",
+      "namespace": "bitumen",
+      "primary_view": "v_bitumen_price_database",
+      "other_views": [
+        "v_bitumen_price_per_kg"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Cement_Supabase_Import.sql",
+      "namespace": "cement",
+      "primary_view": "v_cement_price_database",
+      "other_views": [
+        "v_bag_50kg_price_comparison"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Concrete_Pipes_Piles_Supabase_Import.sql",
+      "namespace": "concrete",
+      "primary_view": "v_concrete_price_database",
+      "other_views": [
+        "v_concrete_pile_prices"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Doors_Supabase_Import.sql",
+      "namespace": "door",
+      "primary_view": "v_door_price_database",
+      "other_views": [
+        "v_door_price_per_m2"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Electrical_Cable_Supabase_Import.sql",
+      "namespace": "electrical_cable",
+      "primary_view": "v_electrical_cable_price_database",
+      "other_views": [
+        "v_electrical_cable_price_per_meter"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Electrical_Lighting_Supabase_Import.sql",
+      "namespace": "electrical_lighting",
+      "primary_view": "v_electrical_lighting_price_database",
+      "other_views": [
+        "v_electrical_lighting_lighting_prices"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Gabion_Supabase_Import.sql",
+      "namespace": "gabion",
+      "primary_view": "v_gabion_price_database",
+      "other_views": [
+        "v_gabion_price_per_m2"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Geotextile_Supabase_Import.sql",
+      "namespace": "geotextile",
+      "primary_view": "v_geotextile_price_database",
+      "other_views": [
+        "v_geotextile_price_per_m2"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Other_Materials_Supabase_Import.sql",
+      "namespace": "other_material",
+      "primary_view": "v_other_material_price_database",
+      "other_views": [
+        "v_other_material_price_per_m2"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Paint_Putty_Supabase_Import.sql",
+      "namespace": "paint",
+      "primary_view": "v_paint_price_database",
+      "other_views": [
+        "v_paint_normalized_prices"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Plastic_Pipes_Supabase_Import.sql",
+      "namespace": "plastic_pipe",
+      "primary_view": "v_plastic_pipe_price_database",
+      "other_views": [
+        "v_plastic_pipe_price_per_meter"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Ready_Mix_Concrete_Supabase_Import.sql",
+      "namespace": "ready_mix",
+      "primary_view": "v_ready_mix_price_database",
+      "other_views": [
+        "v_ready_mix_price_per_m3"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Reflective_Film_Supabase_Import.sql",
+      "namespace": "reflective_film",
+      "primary_view": "v_reflective_film_price_database",
+      "other_views": [
+        "v_reflective_film_price_per_m2"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Roofing_Supabase_Import.sql",
+      "namespace": "roofing",
+      "primary_view": "v_roofing_price_database",
+      "other_views": [
+        "v_roofing_price_per_meter"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Sand_Supabase_Import.sql",
+      "namespace": "sand",
+      "primary_view": "v_sand_price_database",
+      "other_views": [
+        "v_sand_price_per_ton"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Stone_Supabase_Import.sql",
+      "namespace": "stone",
+      "primary_view": "v_stone_price_database",
+      "other_views": [
+        "v_stone_price_per_ton"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Tiling_Supabase_Import.sql",
+      "namespace": "tiling",
+      "primary_view": "v_tiling_price_database",
+      "other_views": [
+        "v_tiling_price_per_m2"
+      ],
+      "availability": "verify_in_target_database"
+    },
+    {
+      "source_file": "NhaMinh_Unburnt_Bricks_Supabase_Import.sql",
+      "namespace": "unburnt_brick",
+      "primary_view": "v_unburnt_brick_price_database",
+      "other_views": [
+        "v_unburnt_brick_masonry_prices"
+      ],
+      "availability": "verify_in_target_database"
+    }
+  ],
+  "missing_or_manual_categories": [
+    "steel",
+    "furniture"
+  ],
+  "category_aliases": {
+    "concrete_pile": "concrete"
+  },
+  "notes": "Tên view được đọc từ các SQL hiện có, chưa xác minh đã deploy. concrete_pile cần lọc product_family phù hợp hoặc dùng view chuyên cọc."
+}

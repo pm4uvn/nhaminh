@@ -39,7 +39,7 @@ export function DocumentFormSheet({ open, onClose }: { open: boolean; onClose: (
       <div className="space-y-5 pt-1">
         <label className="flex items-center gap-2 h-14 rounded-2xl bg-surface-2 border border-dashed border-border px-4 text-sm text-text-secondary cursor-pointer">
           <Upload size={18} />
-          <span className="truncate">{name || "Chọn file từ máy (demo)"}</span>
+          <span className="truncate">{name || "Chọn file từ máy (chỉ lưu tên tài liệu)"}</span>
           <input
             type="file"
             className="hidden"

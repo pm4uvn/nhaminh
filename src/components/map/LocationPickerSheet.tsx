@@ -169,9 +169,12 @@ export function LocationPickerSheet({ open, onClose }: { open: boolean; onClose:
           {locating ? "Đang định vị..." : "Dùng vị trí hiện tại"}
         </Button>
 
+        {/* isolate: panes của Leaflet có z-index riêng lên tới 700-1000,
+            không tự tạo stacking context nên có thể đè lên UI khác nếu
+            không cô lập — xem CommunityMap.tsx */}
         <div
           ref={mapContainerRef}
-          className="h-64 w-full rounded-2xl overflow-hidden border border-border bg-surface-2"
+          className="isolate h-64 w-full rounded-2xl overflow-hidden border border-border bg-surface-2"
         />
 
         {picked && (

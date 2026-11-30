@@ -1,17 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Sheet } from "@/components/ui/Sheet";
 import { Button } from "@/components/ui/Button";
 import { FieldLabel, Input } from "@/components/ui/Field";
 import { PhotoPinEditor } from "./PhotoPinEditor";
+import { FloorRoomSelect } from "@/components/rooms/FloorRoomSelect";
 import { useAppStore } from "@/lib/store";
+import { useCollaborationStore } from "@/lib/collaboration-store";
 import { CHECKPOINT_META, CHECKPOINT_ORDER } from "@/lib/checkpoints";
+import { COMMON_AREA_PRESETS } from "@/lib/meta";
 import { CheckpointType, PhotoPin } from "@/lib/types";
 import { todayISO } from "@/lib/format";
+import { floorRoomLabel } from "@/lib/room-plan";
 import { notify } from "@/lib/toast";
 import { cn } from "@/lib/utils";
-import { Camera, Plus, Trash2, X } from "lucide-react";
+import { applyWatermark, getCurrentLocation } from "@/lib/watermark";
+import { ArrowRight, Camera, Loader2, Plus, Trash2, X } from "lucide-react";
 
 export function EvidenceFormSheet({
   open,
@@ -22,9 +28,15 @@ export function EvidenceFormSheet({
   onClose: () => void;
   defaultRoomId?: string;
 }) {
+  const router = useRouter();
   const rooms = useAppStore((s) => s.rooms);
+  const floors = useAppStore((s) => s.floors);
   const addRoom = useAppStore((s) => s.addRoom);
   const addEvidenceRecord = useAppStore((s) => s.addEvidenceRecord);
+  // Thầu (collaborator) chưa được quyền tạo phòng mới (bảng rooms không nằm
+  // trong các bảng được ghi — xem COLLABORATOR_WRITE_TABLES) — ẩn ô "thêm
+  // phòng mới" để tránh thêm xong rồi mất (không đồng bộ lên được).
+  const isCollaborator = !!useCollaborationStore((s) => s.activeAs);
 
   const [roomId, setRoomId] = useState("");
   const [newRoomName, setNewRoomName] = useState("");
@@ -35,6 +47,17 @@ export function EvidenceFormSheet({
   const [pinLabel, setPinLabel] = useState("");
   const [pinNote, setPinNote] = useState("");
   const [confirmedBy, setConfirmedBy] = useState("");
+  const [processingPhoto, setProcessingPhoto] = useState(false);
+  // Tên phòng đang chờ được tạo xong để tự chọn luôn (bấm 1 chip khu vực
+  // chung như "Mặt tiền" là tạo phòng + chọn ngay, không cần thêm thao tác
+  // gõ tên + bấm "+" + mở lại dropdown để chọn).
+  const pendingRoomNameRef = useRef<string | null>(null);
+  const rawPhotoRef = useRef<{
+    dataUrl: string;
+    locationLabel?: string;
+    coords?: { lat: number; lng: number };
+    capturedAt: Date;
+  } | null>(null);
 
   useEffect(() => {
     if (open) {
@@ -43,14 +66,44 @@ export function EvidenceFormSheet({
       setNewRoomName("");
       setCheckpointType("before_plaster");
       setPhoto(undefined);
+      rawPhotoRef.current = null;
       setPins([]);
       setPendingPin(null);
       setPinLabel("");
       setPinNote("");
       setConfirmedBy("");
+      setProcessingPhoto(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ cần reset khi mở lại, không theo rooms
   }, [open, defaultRoomId]);
+
+  // Phòng vừa được tạo xong từ 1 chip khu vực chung (vd "Mặt tiền") — tự
+  // chọn ngay khi nó xuất hiện trong danh sách, không cần người dùng tự mở
+  // dropdown chọn lại.
+  useEffect(() => {
+    if (!pendingRoomNameRef.current) return;
+    const match = rooms.find((r) => r.name === pendingRoomNameRef.current);
+    if (match) {
+      setRoomId(match.id);
+      pendingRoomNameRef.current = null;
+    }
+  }, [rooms]);
+
+  const roomName = roomId ? floorRoomLabel(rooms.find((r) => r.id === roomId), floors) : undefined;
+  const evidenceExtraLines = [
+    ...(roomName ? [`Phòng: ${roomName}`] : []),
+    `Mốc: ${CHECKPOINT_META[checkpointType].label}`,
+  ];
+
+  // Phòng/mốc thời điểm thường được chọn TRƯỚC khi chụp ảnh, nhưng nếu người
+  // dùng đổi lại sau đó, tự đóng dấu lại từ ảnh gốc đã lưu (giữ nguyên giờ
+  // chụp thật) để watermark luôn khớp với lựa chọn cuối cùng.
+  useEffect(() => {
+    if (!rawPhotoRef.current) return;
+    const { dataUrl, locationLabel, coords, capturedAt } = rawPhotoRef.current;
+    applyWatermark(dataUrl, { locationLabel, coords, extraLines: evidenceExtraLines, capturedAt }).then(setPhoto);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ re-stamp khi phòng/mốc thời điểm đổi
+  }, [roomName, checkpointType]);
 
   const handleCreateRoom = () => {
     if (!newRoomName.trim()) return;
@@ -91,29 +144,69 @@ export function EvidenceFormSheet({
         <div>
           <FieldLabel>Phòng/khu vực</FieldLabel>
           {rooms.length > 0 && (
-            <select
+            <FloorRoomSelect
+              rooms={rooms}
+              floors={floors}
               value={roomId}
-              onChange={(e) => setRoomId(e.target.value)}
+              onChange={setRoomId}
               className="w-full h-12 rounded-2xl bg-surface-2 border border-border px-4 text-[15px] mb-2 focus:outline-none focus:ring-2 focus:ring-primary/40"
-            >
-              {rooms.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name}
-                </option>
-              ))}
-            </select>
-          )}
-          <div className="flex gap-2">
-            <Input
-              placeholder="Thêm phòng mới, vd: Phòng ngủ 2"
-              value={newRoomName}
-              onChange={(e) => setNewRoomName(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleCreateRoom()}
             />
-            <Button variant="outline" size="icon" onClick={handleCreateRoom}>
-              <Plus size={18} />
-            </Button>
-          </div>
+          )}
+          {!isCollaborator && (
+            <div className="flex gap-2">
+              <Input
+                placeholder="Thêm phòng mới, vd: Phòng ngủ 2"
+                value={newRoomName}
+                onChange={(e) => setNewRoomName(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleCreateRoom()}
+              />
+              <Button variant="outline" size="icon" onClick={handleCreateRoom}>
+                <Plus size={18} />
+              </Button>
+            </div>
+          )}
+          {!isCollaborator && (
+            <div className="flex flex-wrap gap-2 mt-2">
+              {COMMON_AREA_PRESETS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => {
+                    const existing = rooms.find((r) => r.name === preset);
+                    if (existing) {
+                      setRoomId(existing.id);
+                      return;
+                    }
+                    pendingRoomNameRef.current = preset;
+                    addRoom(preset);
+                  }}
+                  className="text-xs font-medium px-3 py-1.5 rounded-full border border-border bg-surface-2 text-text-secondary hover:bg-border/40"
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+          )}
+          {rooms.length === 0 && !isCollaborator && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                router.push("/profile/charter?openScope=1");
+              }}
+              className="w-full flex items-center gap-2 rounded-2xl bg-primary-light text-primary-dark px-4 py-2.5 text-sm font-medium mt-2 text-left"
+            >
+              <span className="flex-1">
+                Hoặc thiết lập đầy đủ theo tầng ở Kế hoạch ngôi nhà → Quy mô công trình.
+              </span>
+              <ArrowRight size={16} className="shrink-0" />
+            </button>
+          )}
+          {rooms.length === 0 && isCollaborator && (
+            <p className="text-xs text-text-secondary mt-2">
+              Nhà này chưa có danh sách phòng — nhờ chủ nhà thêm phòng trước nhé.
+            </p>
+          )}
         </div>
 
         <div>
@@ -153,9 +246,27 @@ export function EvidenceFormSheet({
               onAddPin={(x, y) => setPendingPin({ x, y })}
               className="h-56"
             />
-            <label className="absolute top-2 right-2 h-9 w-9 rounded-full bg-black/50 text-white flex items-center justify-center cursor-pointer">
-              {photo ? <X size={16} onClick={(e) => { e.preventDefault(); setPhoto(undefined); }} /> : <Camera size={16} />}
-              {!photo && (
+            <label
+              className={cn(
+                "absolute top-2 right-2 h-9 w-9 rounded-full bg-black/50 text-white flex items-center justify-center",
+                processingPhoto ? "cursor-wait" : "cursor-pointer"
+              )}
+            >
+              {processingPhoto ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : photo ? (
+                <X
+                  size={16}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    rawPhotoRef.current = null;
+                    setPhoto(undefined);
+                  }}
+                />
+              ) : (
+                <Camera size={16} />
+              )}
+              {!photo && !processingPhoto && (
                 <input
                   type="file"
                   accept="image/*"
@@ -163,9 +274,32 @@ export function EvidenceFormSheet({
                   className="hidden"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
+                    e.target.value = "";
                     if (!file) return;
+                    setProcessingPhoto(true);
                     const reader = new FileReader();
-                    reader.onload = () => setPhoto(reader.result as string);
+                    reader.onload = async () => {
+                      const raw = reader.result as string;
+                      // Đóng dấu giờ/vị trí/phòng lên ảnh bằng chứng — best-
+                      // effort, nếu lỗi vẫn dùng ảnh gốc để không chặn việc
+                      // lưu bằng chứng (quan trọng hơn watermark).
+                      const location = await getCurrentLocation();
+                      const capturedAt = new Date();
+                      rawPhotoRef.current = {
+                        dataUrl: raw,
+                        locationLabel: location?.label,
+                        coords: location,
+                        capturedAt,
+                      };
+                      const stamped = await applyWatermark(raw, {
+                        locationLabel: location?.label,
+                        coords: location,
+                        extraLines: evidenceExtraLines,
+                        capturedAt,
+                      });
+                      setPhoto(stamped);
+                      setProcessingPhoto(false);
+                    };
                     reader.readAsDataURL(file);
                   }}
                 />
