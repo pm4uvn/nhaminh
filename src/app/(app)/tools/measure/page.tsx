@@ -170,10 +170,18 @@ export default function MeasureToolPage() {
       // từ chối thì chỉ nhận về 1 NotSupportedError chung chung, không biết
       // do thiếu hit-test hay do máy không chạy được AR. Kiểm tra lại ngay
       // sau khi mở phiên (enabledFeatures) để báo đúng nguyên nhân.
-      session = await xr.requestSession("immersive-ar", {
-        optionalFeatures: ["hit-test", "dom-overlay"],
-        domOverlay: { root: overlayRoot },
-      });
+      try {
+        session = await xr.requestSession("immersive-ar", {
+          optionalFeatures: ["hit-test", "dom-overlay"],
+          domOverlay: { root: overlayRoot },
+        });
+      } catch (firstErr) {
+        // Một số bản Chrome từ chối cả phiên khi kèm cấu hình DOM overlay —
+        // thử lại đúng 1 lần không có overlay (vẫn còn trong khoảng thời gian
+        // user gesture); khi đó runtime tự dùng HUD vẽ trong cảnh 3D.
+        if (!(firstErr instanceof DOMException && firstErr.name === "NotSupportedError")) throw firstErr;
+        session = await xr.requestSession("immersive-ar", { optionalFeatures: ["hit-test"] });
+      }
     } catch (err) {
       overlayRoot.style.display = "";
       setPhase("idle");
