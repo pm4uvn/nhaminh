@@ -66,16 +66,22 @@ async function detectCapability(): Promise<Capability> {
 
 function sessionErrorMessage(err: unknown): string {
   const name = err instanceof DOMException ? err.name : "";
+  let message: string;
   if (name === "NotSupportedError") {
-    return "Trình duyệt có AR nhưng chưa hỗ trợ dò bề mặt (hit-test) — hãy nhập số đo thủ công.";
+    // Hit-test chỉ là tuỳ chọn khi mở phiên (xem startAr) — lỗi này nghĩa là
+    // chính phiên AR không mở được, không phải do thiếu hit-test.
+    message =
+      "Thiết bị/trình duyệt không mở được phiên AR. Hãy mở trang bằng tab Chrome (không qua icon ngoài màn hình chính), cài hoặc cập nhật \"Google Play Services for AR\", và kiểm tra máy có hỗ trợ ARCore.";
+  } else if (name === "NotAllowedError" || name === "SecurityError") {
+    message = "Chưa được cấp quyền camera/AR. Cho phép quyền camera rồi thử lại.";
+  } else if (name === "InvalidStateError") {
+    message = "Đang có một phiên AR khác mở — đóng phiên đó rồi thử lại.";
+  } else {
+    message = "Không mở được camera AR. Thử lại.";
   }
-  if (name === "NotAllowedError" || name === "SecurityError") {
-    return "Chưa được cấp quyền camera/AR. Cho phép quyền camera rồi thử lại, hoặc nhập số đo thủ công.";
-  }
-  if (name === "InvalidStateError") {
-    return "Đang có một phiên AR khác mở — đóng phiên đó rồi thử lại.";
-  }
-  return "Không mở được camera AR. Thử lại hoặc nhập số đo thủ công.";
+  // Kèm mã lỗi gốc để chẩn đoán khi báo lỗi lại.
+  const detail = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+  return `${message} Bạn vẫn có thể nhập số đo thủ công. (${detail})`;
 }
 
 function instructionText(status: ArTrackingStatus, measure: ArMeasureState, missedTap: boolean): string | null {
@@ -160,9 +166,12 @@ export default function MeasureToolPage() {
     try {
       // Gọi ngay trong handler bấm nút (chưa có await nào trước đó) để giữ
       // user gesture — trình duyệt bắt buộc điều này mới cho mở phiên AR.
+      // hit-test để ở optional (không bắt buộc): nếu bắt buộc mà trình duyệt
+      // từ chối thì chỉ nhận về 1 NotSupportedError chung chung, không biết
+      // do thiếu hit-test hay do máy không chạy được AR. Kiểm tra lại ngay
+      // sau khi mở phiên (enabledFeatures) để báo đúng nguyên nhân.
       session = await xr.requestSession("immersive-ar", {
-        requiredFeatures: ["hit-test"],
-        optionalFeatures: ["dom-overlay"],
+        optionalFeatures: ["hit-test", "dom-overlay"],
         domOverlay: { root: overlayRoot },
       });
     } catch (err) {
@@ -184,6 +193,17 @@ export default function MeasureToolPage() {
       setPhase("idle");
     };
     session.addEventListener("end", handleEnd);
+
+    // enabledFeatures không phải trình duyệt nào cũng có — thiếu thì để
+    // ar-runtime tự phát hiện khi gọi requestHitTestSource.
+    const enabled = session.enabledFeatures;
+    if (enabled && !enabled.includes("hit-test")) {
+      setArError(
+        "Trình duyệt mở được AR nhưng không cấp tính năng dò bề mặt (hit-test) — cập nhật Chrome rồi thử lại, hoặc nhập số đo thủ công."
+      );
+      session.end().catch(handleEnd);
+      return;
+    }
 
     sessionRef.current = session;
     const hasOverlay = Boolean(session.domOverlayState);
