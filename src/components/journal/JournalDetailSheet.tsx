@@ -7,8 +7,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FieldLabel, Input } from "@/components/ui/Field";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
-import { PhotoLightbox } from "@/components/ui/PhotoLightbox";
+import { PhotoAnnotationEditor } from "@/components/photo/PhotoAnnotationEditor";
 import { formatDate } from "@/lib/format";
 import { journalTypeMeta, ISSUE_STATUS_META } from "@/lib/meta";
 import { useAppStore } from "@/lib/store";
@@ -58,7 +57,6 @@ export function JournalDetailSheet({
   const homeProfileId = useAppStore((s) => s.homeProfile?.id);
   const activeAs = useCollaborationStore((s) => s.activeAs);
   const homeId = activeAs?.homeId ?? homeProfileId;
-  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [commentText, setCommentText] = useState("");
   const [taggable, setTaggable] = useState<TaggablePerson[]>([]);
@@ -171,20 +169,13 @@ export function JournalDetailSheet({
           </Button>
         </div>
 
-        <div className="h-48 rounded-2xl overflow-hidden">
-          <PhotoPlaceholder
-            seed={entry.photoSeed}
-            src={entry.photoUrl}
-            className="h-full w-full"
-            iconSize={32}
-            onExpand={entry.photoUrl ? () => setLightboxOpen(true) : undefined}
-          />
-        </div>
-
-        <PhotoLightbox
-          src={entry.photoUrl}
-          open={lightboxOpen}
-          onClose={() => setLightboxOpen(false)}
+        <PhotoAnnotationEditor
+          photoUrl={entry.photoUrl}
+          photoSeed={entry.photoSeed}
+          pins={entry.pins ?? []}
+          shapes={entry.shapes ?? []}
+          readOnly
+          className="h-72"
         />
 
         <div>

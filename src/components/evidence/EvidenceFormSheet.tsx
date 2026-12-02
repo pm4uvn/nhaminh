@@ -5,19 +5,19 @@ import { useRouter } from "next/navigation";
 import { Sheet } from "@/components/ui/Sheet";
 import { Button } from "@/components/ui/Button";
 import { FieldLabel, Input } from "@/components/ui/Field";
-import { PhotoPinEditor } from "./PhotoPinEditor";
+import { PhotoAnnotationEditor } from "@/components/photo/PhotoAnnotationEditor";
 import { FloorRoomSelect } from "@/components/rooms/FloorRoomSelect";
 import { useAppStore } from "@/lib/store";
 import { useCollaborationStore } from "@/lib/collaboration-store";
 import { CHECKPOINT_META, CHECKPOINT_ORDER } from "@/lib/checkpoints";
 import { COMMON_AREA_PRESETS } from "@/lib/meta";
-import { CheckpointType, PhotoPin } from "@/lib/types";
+import { CheckpointType, PhotoPin, PhotoShape } from "@/lib/types";
 import { todayISO } from "@/lib/format";
 import { floorRoomLabel } from "@/lib/room-plan";
 import { notify } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { applyWatermark, getCurrentLocation } from "@/lib/watermark";
-import { ArrowRight, Camera, Loader2, Plus, Trash2, X } from "lucide-react";
+import { ArrowRight, Camera, Highlighter, Loader2, PenLine, Plus, ScanLine, Trash2, X } from "lucide-react";
 
 export function EvidenceFormSheet({
   open,
@@ -43,9 +43,7 @@ export function EvidenceFormSheet({
   const [checkpointType, setCheckpointType] = useState<CheckpointType>("before_plaster");
   const [photo, setPhoto] = useState<string | undefined>();
   const [pins, setPins] = useState<PhotoPin[]>([]);
-  const [pendingPin, setPendingPin] = useState<{ x: number; y: number } | null>(null);
-  const [pinLabel, setPinLabel] = useState("");
-  const [pinNote, setPinNote] = useState("");
+  const [shapes, setShapes] = useState<PhotoShape[]>([]);
   const [confirmedBy, setConfirmedBy] = useState("");
   const [processingPhoto, setProcessingPhoto] = useState(false);
   // Tên phòng đang chờ được tạo xong để tự chọn luôn (bấm 1 chip khu vực
@@ -68,9 +66,7 @@ export function EvidenceFormSheet({
       setPhoto(undefined);
       rawPhotoRef.current = null;
       setPins([]);
-      setPendingPin(null);
-      setPinLabel("");
-      setPinNote("");
+      setShapes([]);
       setConfirmedBy("");
       setProcessingPhoto(false);
     }
@@ -111,18 +107,7 @@ export function EvidenceFormSheet({
     setNewRoomName("");
   };
 
-  const savePin = () => {
-    if (!pendingPin || !pinLabel.trim()) return;
-    setPins((prev) => [
-      ...prev,
-      { id: `pin-${Date.now()}`, x: pendingPin.x, y: pendingPin.y, label: pinLabel.trim(), note: pinNote || undefined },
-    ]);
-    setPendingPin(null);
-    setPinLabel("");
-    setPinNote("");
-  };
-
-  const canSave = !!roomId && pins.length > 0;
+  const canSave = !!roomId && (pins.length > 0 || shapes.length > 0);
 
   const handleSave = () => {
     if (!canSave) return;
@@ -131,6 +116,7 @@ export function EvidenceFormSheet({
       checkpointType,
       photoUrl: photo,
       pins,
+      shapes,
       date: todayISO(),
       confirmedBy: confirmedBy || undefined,
     });
@@ -237,15 +223,16 @@ export function EvidenceFormSheet({
         </div>
 
         <div>
-          <FieldLabel optional>Ảnh khu vực — chạm vào ảnh để ghim vị trí</FieldLabel>
-          <div className="relative">
-            <PhotoPinEditor
-              photoUrl={photo}
-              photoSeed={checkpointType}
-              pins={pins}
-              onAddPin={(x, y) => setPendingPin({ x, y })}
-              className="h-56"
-            />
+          <FieldLabel optional>Ảnh khu vực — ghim vị trí hoặc khoanh vùng/vẽ chú ý</FieldLabel>
+          <PhotoAnnotationEditor
+            photoUrl={photo}
+            photoSeed={checkpointType}
+            pins={pins}
+            shapes={shapes}
+            onAddPin={(pin) => setPins((prev) => [...prev, pin])}
+            onAddShape={(shape) => setShapes((prev) => [...prev, shape])}
+            className="h-56"
+          >
             <label
               className={cn(
                 "absolute top-2 right-2 h-9 w-9 rounded-full bg-black/50 text-white flex items-center justify-center",
@@ -305,7 +292,7 @@ export function EvidenceFormSheet({
                 />
               )}
             </label>
-          </div>
+          </PhotoAnnotationEditor>
           {!photo && (
             <p className="text-xs text-text-secondary mt-1.5">
               Chưa có ảnh vẫn ghim được vị trí tạm — bấm icon máy ảnh để thêm ảnh thật bất cứ lúc
@@ -314,34 +301,9 @@ export function EvidenceFormSheet({
           )}
         </div>
 
-        {pendingPin && (
-          <div className="rounded-2xl border border-primary/30 bg-primary-light p-4 space-y-3">
-            <p className="text-sm font-medium text-primary-dark">Ghim vị trí mới</p>
-            <Input
-              autoFocus
-              placeholder="Đây là gì? Vd: Đường cấp nước lạnh"
-              value={pinLabel}
-              onChange={(e) => setPinLabel(e.target.value)}
-            />
-            <Input
-              placeholder="Kích thước/vị trí (không bắt buộc), vd: cách góc trái 40cm"
-              value={pinNote}
-              onChange={(e) => setPinNote(e.target.value)}
-            />
-            <div className="flex gap-2">
-              <Button variant="outline" className="flex-1" onClick={() => setPendingPin(null)}>
-                Hủy
-              </Button>
-              <Button className="flex-1" disabled={!pinLabel.trim()} onClick={savePin}>
-                Thêm ghim
-              </Button>
-            </div>
-          </div>
-        )}
-
-        {pins.length > 0 && (
+        {(pins.length > 0 || shapes.length > 0) && (
           <div>
-            <FieldLabel>Các vị trí đã ghim ({pins.length})</FieldLabel>
+            <FieldLabel>Đã đánh dấu ({pins.length + shapes.length})</FieldLabel>
             <div className="space-y-2">
               {pins.map((p, i) => (
                 <div key={p.id} className="flex items-start gap-2.5 rounded-xl bg-surface-2 px-3 py-2.5">
@@ -355,6 +317,24 @@ export function EvidenceFormSheet({
                   <button
                     onClick={() => setPins((prev) => prev.filter((x) => x.id !== p.id))}
                     aria-label="Xóa ghim"
+                    className="text-text-secondary shrink-0"
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              ))}
+              {shapes.map((s) => (
+                <div key={s.id} className="flex items-start gap-2.5 rounded-xl bg-surface-2 px-3 py-2.5">
+                  <span className="h-5 w-5 shrink-0 rounded-full bg-primary-light text-primary-dark flex items-center justify-center mt-0.5">
+                    {s.type === "region" ? <ScanLine size={12} /> : s.type === "highlight" ? <Highlighter size={12} /> : <PenLine size={12} />}
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium">{s.label}</p>
+                    {s.note && <p className="text-xs text-text-secondary">{s.note}</p>}
+                  </div>
+                  <button
+                    onClick={() => setShapes((prev) => prev.filter((x) => x.id !== s.id))}
+                    aria-label="Xóa đánh dấu"
                     className="text-text-secondary shrink-0"
                   >
                     <Trash2 size={14} />
@@ -379,7 +359,7 @@ export function EvidenceFormSheet({
         </Button>
         {!canSave && (
           <p className="text-xs text-text-secondary text-center -mt-3">
-            Chọn phòng và ghim ít nhất 1 vị trí trên ảnh trước khi lưu.
+            Chọn phòng và đánh dấu ít nhất 1 vị trí trên ảnh trước khi lưu.
           </p>
         )}
       </div>

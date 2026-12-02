@@ -22,11 +22,12 @@ export function PhotoPlaceholder({
         <img
           src={src}
           alt=""
+          draggable={false}
           // object-bottom: ảnh chụp từ ImagePicker/EvidenceFormSheet được đóng
           // dấu thời gian/vị trí ở SÁT ĐÁY ảnh gốc — neo khung hiển thị vào đáy
           // (cắt bớt phần trên nếu ảnh cao hơn khung) để watermark luôn lọt vào
           // vùng hiển thị, thay vì bị cắt mất bởi crop canh giữa mặc định.
-          className="object-cover object-bottom w-full h-full"
+          className="object-cover object-bottom w-full h-full select-none"
         />
         {onExpand && (
           <button

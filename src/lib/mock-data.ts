@@ -403,6 +403,7 @@ export const mockEvidenceRecords: EvidenceRecord[] = [
       { id: "p1", x: 30, y: 45, label: "Đường cấp nước lạnh", note: "Cách góc trái 40cm, cao 60cm" },
       { id: "p2", x: 65, y: 30, label: "Ổ cắm bếp từ", note: "Cao 110cm so với sàn" },
     ],
+    shapes: [],
   },
   {
     id: "ev2",
@@ -414,6 +415,7 @@ export const mockEvidenceRecords: EvidenceRecord[] = [
     pins: [
       { id: "p3", x: 50, y: 60, label: "Hố ga thoát sàn", note: "Chính giữa khu tắm đứng" },
     ],
+    shapes: [],
   },
 ];
 

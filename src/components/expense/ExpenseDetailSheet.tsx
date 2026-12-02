@@ -10,7 +10,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { useAppStore } from "@/lib/store";
 import { Expense } from "@/lib/types";
 import { notify } from "@/lib/toast";
-import { Landmark, Paperclip, Pencil, Trash2 } from "lucide-react";
+import { ListChecks, Landmark, Paperclip, Pencil, Trash2 } from "lucide-react";
 
 export function ExpenseDetailSheet({
   expense,
@@ -23,12 +23,15 @@ export function ExpenseDetailSheet({
 }) {
   const deleteExpense = useAppStore((s) => s.deleteExpense);
   const bankAccounts = useAppStore((s) => s.bankAccounts);
+  const stages = useAppStore((s) => s.stages);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   if (!expense) return null;
   const meta = expenseCategoryMeta(expense.category);
   const Icon = meta.icon;
   const bankAccount = bankAccounts.find((a) => a.id === expense.bankAccountId);
+  const linkedStage = stages.find((s) => s.id === expense.stageId);
+  const linkedChecklistItem = linkedStage?.checklist.find((c) => c.id === expense.checklistItemId);
 
   return (
     <>
@@ -72,6 +75,18 @@ export function ExpenseDetailSheet({
                 <span className="font-medium flex items-center gap-1.5">
                   <Landmark size={14} />
                   {bankAccount.bankName} · {bankAccount.accountNumber}
+                </span>
+              </div>
+            )}
+            {(linkedStage || linkedChecklistItem) && (
+              <div className="flex items-center justify-between text-sm gap-2">
+                <span className="text-text-secondary shrink-0">Việc cần làm</span>
+                <span className="font-medium flex items-center gap-1.5 text-right min-w-0">
+                  <ListChecks size={14} className="shrink-0" />
+                  <span className="truncate">
+                    {linkedChecklistItem?.title ?? linkedStage?.name}
+                    {linkedChecklistItem && linkedStage ? ` (${linkedStage.name})` : ""}
+                  </span>
                 </span>
               </div>
             )}

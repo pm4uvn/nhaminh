@@ -8,6 +8,7 @@ import { formatCurrency, formatCurrencyCompact } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const PLOT_HEIGHT = 96;
+const LABEL_SPACE = 18; // chừa chỗ phía trên mỗi cột để hiện số, kể cả cột cao nhất
 
 const PERIOD_OPTIONS: { value: ExpensePeriod; label: string; periodsBack: number }[] = [
   { value: "week", label: "Tuần", periodsBack: 8 },
@@ -19,9 +20,8 @@ const PERIOD_OPTIONS: { value: ExpensePeriod; label: string; periodsBack: number
 /**
  * Biểu đồ cột chi phí theo mốc thời gian (tuần/tháng/quý/năm, người dùng tự
  * chọn) — 1 chuỗi số liệu duy nhất (không cần chú giải màu, tiêu đề đã nói rõ
- * đang vẽ gì). Chỉ gắn nhãn giá trị trực tiếp cho mốc gần nhất (tránh làm rối
- * với số trên mọi cột); giá trị từng mốc khác xem được bằng cách bấm/focus
- * vào cột đó (tooltip) — phù hợp thao tác chạm trên di động hơn là hover.
+ * đang vẽ gì). Mỗi cột có giá trị đều hiện số rút gọn ngay trên đỉnh; bấm/
+ * focus vào cột để xem số liệu đầy đủ (không làm tròn) qua tooltip.
  */
 export function MonthlyExpenseChart() {
   const expenses = useAppStore((s) => s.expenses);
@@ -32,7 +32,6 @@ export function MonthlyExpenseChart() {
   const buckets = expensePeriodTotals(expenses, period, periodsBack);
   const hasAnySpend = buckets.some((b) => b.total > 0);
   const maxTotal = Math.max(...buckets.map((b) => b.total), 1);
-  const lastIndex = buckets.length - 1;
 
   if (!hasAnySpend) return null;
 
@@ -65,9 +64,11 @@ export function MonthlyExpenseChart() {
         style={{ height: PLOT_HEIGHT }}
       >
         {buckets.map((b, i) => {
-          const barHeight = Math.max(Math.round((b.total / maxTotal) * (PLOT_HEIGHT - 4)), b.total > 0 ? 3 : 1);
+          const barHeight = Math.max(
+            Math.round((b.total / maxTotal) * (PLOT_HEIGHT - LABEL_SPACE - 4)),
+            b.total > 0 ? 3 : 1
+          );
           const isActive = activeIndex === i;
-          const isLast = i === lastIndex;
           return (
             <div key={b.key} className="relative flex-1 flex flex-col items-center justify-end h-full">
               {isActive && (
@@ -75,8 +76,14 @@ export function MonthlyExpenseChart() {
                   {b.label}: {formatCurrency(b.total)}
                 </div>
               )}
-              {isLast && !isActive && b.total > 0 && (
-                <p className="text-[10px] font-semibold text-primary mb-1 whitespace-nowrap">
+              {!isActive && b.total > 0 && (
+                // Neo đúng ngay trên đỉnh CỘT CỦA CHÍNH NÓ (bottom = barHeight) —
+                // không để nằm trong luồng flex thường, kẻo bị đẩy nổi lên gần
+                // đỉnh biểu đồ và trông như thuộc về cột khác khi cột này thấp.
+                <p
+                  className="absolute left-1/2 -translate-x-1/2 text-[10px] font-semibold text-primary whitespace-nowrap pointer-events-none"
+                  style={{ bottom: barHeight + 4 }}
+                >
                   {formatCurrencyCompact(b.total)}
                 </p>
               )}

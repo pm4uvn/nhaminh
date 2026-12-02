@@ -299,9 +299,9 @@ export async function getCurrentLocation(): Promise<CapturedLocation | undefined
 
 export interface WatermarkOptions {
   locationLabel?: string;
-  /** Toạ độ GPS thật lúc chụp — chỉ hiển thị ở chế độ "full", và chỉ khi có
-   * thật (không bao giờ tự bịa toạ độ nếu trình duyệt/thiết bị không cấp
-   * được quyền vị trí). */
+  /** Toạ độ GPS thật lúc chụp — chỉ hiển thị khi công tắc "Gắn toạ độ GPS"
+   * đang bật (xem watermark-settings-store.ts) VÀ chỉ khi có thật (không bao
+   * giờ tự bịa toạ độ nếu trình duyệt/thiết bị không cấp được quyền vị trí). */
   coords?: { lat: number; lng: number };
   /** Các dòng phụ thêm vào khối watermark, vd "Phòng: ...", "Mô tả: ...". */
   extraLines?: string[];
@@ -332,16 +332,17 @@ export async function applyWatermark(
   // Đọc trực tiếp từ store (không qua props) để MỌI nơi gọi applyWatermark
   // (nhật ký, bằng chứng...) tự có tên ngôi nhà/chế độ hiện tại mà không
   // phải tự truyền vào từng nơi — nhất quán và không sợ quên 1 chỗ nào đó.
-  const preset = useWatermarkSettingsStore.getState().preset;
+  const { preset, includeGps } = useWatermarkSettingsStore.getState();
   const homeNameRaw = useAppStore.getState().homeProfile?.name;
 
-  // "minimal" chỉ giữ logo/giờ/ngày — bỏ hết thông tin định danh/ngữ cảnh.
-  // "full" thêm toạ độ GPS (chỉ khi thật sự có, không bao giờ tự bịa).
+  // "minimal" chỉ giữ logo/giờ/ngày — bỏ hết thông tin định danh/ngữ cảnh,
+  // kể cả GPS dù công tắc đang bật. Toạ độ chỉ thêm khi công tắc GPS bật VÀ
+  // thật sự có (không bao giờ tự bịa) — độc lập với preset ở các mức còn lại.
   const homeName = preset === "minimal" ? undefined : homeNameRaw;
   const effectiveLocationLabel = preset === "minimal" ? undefined : locationLabel;
   const extraLines =
     preset === "minimal" ? [] : (options.extraLines ?? []).filter((l) => l.trim().length > 0);
-  if (preset === "full" && coords) {
+  if (preset !== "minimal" && includeGps && coords) {
     extraLines.push(`GPS: ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`);
   }
   const brandIcon = await getBrandIconImage();

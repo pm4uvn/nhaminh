@@ -5,15 +5,14 @@ import { Sheet } from "@/components/ui/Sheet";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Badge } from "@/components/ui/Badge";
-import { PhotoPinEditor } from "./PhotoPinEditor";
-import { PhotoLightbox } from "@/components/ui/PhotoLightbox";
+import { PhotoAnnotationEditor } from "@/components/photo/PhotoAnnotationEditor";
 import { CHECKPOINT_META } from "@/lib/checkpoints";
 import { useAppStore } from "@/lib/store";
 import { EvidenceRecord, Floor, PhotoPin, Room } from "@/lib/types";
 import { floorRoomLabel } from "@/lib/room-plan";
 import { formatDate } from "@/lib/format";
 import { notify } from "@/lib/toast";
-import { Trash2, UserCheck } from "lucide-react";
+import { Highlighter, PenLine, ScanLine, Trash2, UserCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function EvidenceDetailSheet({
@@ -30,7 +29,6 @@ export function EvidenceDetailSheet({
   const deleteEvidenceRecord = useAppStore((s) => s.deleteEvidenceRecord);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [selectedPin, setSelectedPin] = useState<PhotoPin | null>(null);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   if (!record) return null;
   const meta = CHECKPOINT_META[record.checkpointType];
@@ -44,22 +42,16 @@ export function EvidenceDetailSheet({
             <span className="text-xs text-text-secondary">{formatDate(record.date)}</span>
           </div>
 
-          <PhotoPinEditor
+          <PhotoAnnotationEditor
             photoUrl={record.photoUrl}
             photoSeed={record.photoSeed ?? record.checkpointType}
             pins={record.pins}
+            shapes={record.shapes ?? []}
             readOnly
             onSelectPin={setSelectedPin}
-            onExpand={record.photoUrl ? () => setLightboxOpen(true) : undefined}
-            className="h-56"
+            className="h-72"
           />
           <p className="text-xs text-text-secondary -mt-2">Chạm vào ghim số để xem chi tiết.</p>
-
-          <PhotoLightbox
-            src={record.photoUrl}
-            open={lightboxOpen}
-            onClose={() => setLightboxOpen(false)}
-          />
 
           {selectedPin && (
             <div className="rounded-2xl bg-primary-light p-3.5">
@@ -88,6 +80,17 @@ export function EvidenceDetailSheet({
                   {p.note && <p className="text-xs text-text-secondary">{p.note}</p>}
                 </div>
               </button>
+            ))}
+            {(record.shapes ?? []).map((s) => (
+              <div key={s.id} className="flex items-start gap-2.5 rounded-xl bg-surface-2 px-3 py-2.5">
+                <span className="h-5 w-5 shrink-0 rounded-full bg-primary-light text-primary-dark flex items-center justify-center mt-0.5">
+                  {s.type === "region" ? <ScanLine size={12} /> : s.type === "highlight" ? <Highlighter size={12} /> : <PenLine size={12} />}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium">{s.label}</p>
+                  {s.note && <p className="text-xs text-text-secondary">{s.note}</p>}
+                </div>
+              </div>
             ))}
           </div>
 

@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, getClientKey } from "@/lib/rate-limit";
 import { callGeminiWithFallback, extractGeminiText, TEXT_MODEL_FALLBACK_CHAIN } from "@/lib/gemini-client";
 import { buildModelChain } from "@/lib/gemini-models";
+import { recognizeDocumentText } from "@/lib/ocr-fallback";
+
+// Tải dữ liệu ngôn ngữ OCR dự phòng lần đầu + nhận diện có thể mất hơn 10s mặc định.
+export const maxDuration = 30;
 
 const MAX_FILE_BASE64_LENGTH = 15_000_000; // ~11MB file gốc — đủ cho ảnh chụp hoặc PDF vài trang
 const RATE_LIMIT = 10;
@@ -80,14 +84,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, message: "Yêu cầu không hợp lệ." }, { status: 400 });
   }
 
-  const apiKey = (body.apiKey ?? "").trim() || process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json(
-      { ok: false, code: "missing_key", message: "Chưa có Gemini API key. Vào Cài đặt để thêm key." },
-      { status: 503 }
-    );
-  }
-
   const imageBase64 = body.imageBase64 ?? "";
   const mimeType = body.mimeType ?? "image/jpeg";
   if (!imageBase64 || imageBase64.length > MAX_FILE_BASE64_LENGTH) {
@@ -95,6 +91,36 @@ export async function POST(req: NextRequest) {
       { ok: false, message: "File không hợp lệ hoặc quá lớn." },
       { status: 400 }
     );
+  }
+
+  const apiKey = (body.apiKey ?? "").trim() || process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    if (mimeType.startsWith("application/pdf")) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "missing_key",
+          message: "Chưa có Gemini API key — và chế độ đọc miễn phí chưa hỗ trợ file PDF. Chụp ảnh thay vì chọn PDF, hoặc vào Cài đặt để thêm key.",
+        },
+        { status: 503 }
+      );
+    }
+    try {
+      const rawText = await recognizeDocumentText(imageBase64, mimeType);
+      if (!rawText.trim()) {
+        return NextResponse.json({
+          ok: false,
+          message: "Không đọc được nội dung ở chế độ miễn phí, bạn nhập tay giúp nhé.",
+        });
+      }
+      return NextResponse.json({ ok: true, source: "offline", rawText });
+    } catch (err) {
+      console.error("Offline OCR error:", err);
+      return NextResponse.json(
+        { ok: false, message: "Không đọc được hợp đồng ở chế độ miễn phí lúc này." },
+        { status: 502 }
+      );
+    }
   }
 
   try {

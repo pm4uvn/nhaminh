@@ -249,8 +249,15 @@ create table if not exists expenses (
   bank_account_id text references bank_accounts (id) on delete set null,
   sepay_transaction_id text,
   -- Chi phí phát sinh ngoài dự toán ban đầu — xem Expense.isChangeOrder
-  is_change_order boolean not null default false
+  is_change_order boolean not null default false,
+  -- Liên kết khoản chi với 1 việc cần làm cụ thể trong giai đoạn thi công —
+  -- "on delete set null" vì xóa giai đoạn/việc không nên kéo theo xóa khoản chi.
+  stage_id text references stages (id) on delete set null,
+  checklist_item_id text references checklist_items (id) on delete set null
 );
+
+alter table expenses add column if not exists stage_id text references stages (id) on delete set null;
+alter table expenses add column if not exists checklist_item_id text references checklist_items (id) on delete set null;
 
 create table if not exists journal_entries (
   id text primary key,
@@ -290,6 +297,31 @@ create table if not exists journal_issue_history (
   seq integer not null default 0
 );
 
+-- Ghim điểm trên ảnh nhật ký — giống hệt evidence_pins nhưng gắn với
+-- journal_entries thay vì evidence_records.
+create table if not exists journal_pins (
+  id text primary key,
+  journal_id text not null references journal_entries (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  home_id text not null references homes (id) on delete cascade,
+  x double precision not null,
+  y double precision not null,
+  label text not null,
+  note text
+);
+
+-- Khoanh vùng/vẽ tự do/highlight trên ảnh nhật ký.
+create table if not exists journal_shapes (
+  id text primary key,
+  journal_id text not null references journal_entries (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  home_id text not null references homes (id) on delete cascade,
+  type text not null check (type in ('region', 'freehand', 'highlight')),
+  points jsonb not null default '[]',
+  label text not null,
+  note text
+);
+
 create table if not exists evidence_records (
   id text primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
@@ -309,6 +341,18 @@ create table if not exists evidence_pins (
   user_id uuid not null references auth.users (id) on delete cascade,
   x double precision not null,
   y double precision not null,
+  label text not null,
+  note text
+);
+
+-- Khoanh vùng/vẽ tự do/highlight trên ảnh bằng chứng.
+create table if not exists evidence_shapes (
+  id text primary key,
+  evidence_id text not null references evidence_records (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  home_id text not null references homes (id) on delete cascade,
+  type text not null check (type in ('region', 'freehand', 'highlight')),
+  points jsonb not null default '[]',
   label text not null,
   note text
 );
@@ -494,7 +538,8 @@ begin
     select unnest(array[
       'homes', 'bank_accounts', 'floors', 'rooms', 'contacts', 'contact_reviews',
       'stages', 'checklist_items', 'expenses', 'journal_entries', 'journal_issue_history',
-      'evidence_records', 'evidence_pins', 'documents', 'materials', 'tasks',
+      'journal_pins', 'journal_shapes',
+      'evidence_records', 'evidence_pins', 'evidence_shapes', 'documents', 'materials', 'tasks',
       'contract_records', 'contract_installments', 'contract_attachments',
       'project_charter', 'charter_list_items', 'journey_phases'
     ])
@@ -851,6 +896,71 @@ create policy "journal_issue_history_collaborator_write" on journal_issue_histor
     )
   );
 
+-- journal_pins/journal_shapes: cùng pattern join ngược như journal_issue_history.
+drop policy if exists "journal_pins_collaborator_select" on journal_pins;
+create policy "journal_pins_collaborator_select" on journal_pins for select to authenticated using (
+  exists (
+    select 1 from journal_entries je
+    join home_collaborators hc on hc.home_id = je.home_id
+    where je.id = journal_pins.journal_id and hc.collaborator_user_id = auth.uid()
+      and 'journal' = any(hc.sections)
+      and (cardinality(hc.stage_ids) = 0 or je.stage_id is null or je.stage_id = any(hc.stage_ids))
+  )
+);
+
+drop policy if exists "journal_pins_collaborator_write" on journal_pins;
+create policy "journal_pins_collaborator_write" on journal_pins for all to authenticated
+  using (
+    exists (
+      select 1 from journal_entries je
+      join home_collaborators hc on hc.home_id = je.home_id
+      where je.id = journal_pins.journal_id and hc.collaborator_user_id = auth.uid()
+        and 'journal' = any(hc.sections)
+        and (cardinality(hc.stage_ids) = 0 or je.stage_id is null or je.stage_id = any(hc.stage_ids))
+    )
+  )
+  with check (
+    exists (
+      select 1 from journal_entries je
+      join home_collaborators hc on hc.home_id = je.home_id
+      where je.id = journal_pins.journal_id and hc.collaborator_user_id = auth.uid()
+        and 'journal' = any(hc.sections)
+        and (cardinality(hc.stage_ids) = 0 or je.stage_id is null or je.stage_id = any(hc.stage_ids))
+    )
+  );
+
+drop policy if exists "journal_shapes_collaborator_select" on journal_shapes;
+create policy "journal_shapes_collaborator_select" on journal_shapes for select to authenticated using (
+  exists (
+    select 1 from journal_entries je
+    join home_collaborators hc on hc.home_id = je.home_id
+    where je.id = journal_shapes.journal_id and hc.collaborator_user_id = auth.uid()
+      and 'journal' = any(hc.sections)
+      and (cardinality(hc.stage_ids) = 0 or je.stage_id is null or je.stage_id = any(hc.stage_ids))
+  )
+);
+
+drop policy if exists "journal_shapes_collaborator_write" on journal_shapes;
+create policy "journal_shapes_collaborator_write" on journal_shapes for all to authenticated
+  using (
+    exists (
+      select 1 from journal_entries je
+      join home_collaborators hc on hc.home_id = je.home_id
+      where je.id = journal_shapes.journal_id and hc.collaborator_user_id = auth.uid()
+        and 'journal' = any(hc.sections)
+        and (cardinality(hc.stage_ids) = 0 or je.stage_id is null or je.stage_id = any(hc.stage_ids))
+    )
+  )
+  with check (
+    exists (
+      select 1 from journal_entries je
+      join home_collaborators hc on hc.home_id = je.home_id
+      where je.id = journal_shapes.journal_id and hc.collaborator_user_id = auth.uid()
+        and 'journal' = any(hc.sections)
+        and (cardinality(hc.stage_ids) = 0 or je.stage_id is null or je.stage_id = any(hc.stage_ids))
+    )
+  );
+
 -- rooms: KHÔNG gắn hạng mục riêng — chỉ là dữ liệu hỗ trợ (danh sách phòng)
 -- cho cả Nhật ký ('journal') lẫn Bằng chứng ('evidence'), nên hiện khi 1
 -- trong 2 mục đó được bật, vẫn lọc theo room_ids (rỗng = tất cả).
@@ -923,6 +1033,39 @@ create policy "evidence_pins_collaborator_write" on evidence_pins for all to aut
       select 1 from evidence_records er
       join home_collaborators hc on hc.home_id = er.home_id
       where er.id = evidence_pins.evidence_id and hc.collaborator_user_id = auth.uid()
+        and 'evidence' = any(hc.sections)
+        and (cardinality(hc.room_ids) = 0 or er.room_id = any(hc.room_ids))
+    )
+  );
+
+-- evidence_shapes: cùng pattern join ngược như evidence_pins.
+drop policy if exists "evidence_shapes_collaborator_select" on evidence_shapes;
+create policy "evidence_shapes_collaborator_select" on evidence_shapes for select to authenticated using (
+  exists (
+    select 1 from evidence_records er
+    join home_collaborators hc on hc.home_id = er.home_id
+    where er.id = evidence_shapes.evidence_id and hc.collaborator_user_id = auth.uid()
+      and 'evidence' = any(hc.sections)
+      and (cardinality(hc.room_ids) = 0 or er.room_id = any(hc.room_ids))
+  )
+);
+
+drop policy if exists "evidence_shapes_collaborator_write" on evidence_shapes;
+create policy "evidence_shapes_collaborator_write" on evidence_shapes for all to authenticated
+  using (
+    exists (
+      select 1 from evidence_records er
+      join home_collaborators hc on hc.home_id = er.home_id
+      where er.id = evidence_shapes.evidence_id and hc.collaborator_user_id = auth.uid()
+        and 'evidence' = any(hc.sections)
+        and (cardinality(hc.room_ids) = 0 or er.room_id = any(hc.room_ids))
+    )
+  )
+  with check (
+    exists (
+      select 1 from evidence_records er
+      join home_collaborators hc on hc.home_id = er.home_id
+      where er.id = evidence_shapes.evidence_id and hc.collaborator_user_id = auth.uid()
         and 'evidence' = any(hc.sections)
         and (cardinality(hc.room_ids) = 0 or er.room_id = any(hc.room_ids))
     )

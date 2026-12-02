@@ -47,8 +47,11 @@ function logSyncError(
 export const COLLABORATOR_WRITE_TABLES: (typeof TABLES_IN_INSERT_ORDER)[number][] = [
   "journal_entries",
   "journal_issue_history",
+  "journal_pins",
+  "journal_shapes",
   "evidence_records",
   "evidence_pins",
+  "evidence_shapes",
 ];
 
 /**

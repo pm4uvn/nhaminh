@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Banknote, Camera, AlertTriangle, ListTodo, X } from "lucide-react";
+import { Banknote, Camera, AlertTriangle, ListTodo, Ruler, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { ExpenseFormSheet } from "@/components/expense/ExpenseFormSheet";
 import { JournalFormSheet } from "@/components/journal/JournalFormSheet";
 import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
@@ -12,6 +14,7 @@ import { useCollaborationStore } from "@/lib/collaboration-store";
 type Action = "expense" | "photo" | "issue" | "task" | null;
 
 export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const router = useRouter();
   const [action, setAction] = useState<Action>(null);
   const activeAs = useCollaborationStore((s) => s.activeAs);
   // Thầu (collaborator) chỉ được tự ghi Nhật ký — ẩn "Chi tiền"/"Thêm việc"
@@ -86,6 +89,16 @@ export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () =>
                       onClick={() => openAction("task")}
                     />
                   )}
+                  {/* Công cụ chỉ đọc, không ghi dữ liệu → hiện cho cả thầu. */}
+                  <QuickOption
+                    icon={Ruler}
+                    label="Đo nhanh bằng camera"
+                    wide
+                    onClick={() => {
+                      onClose();
+                      router.push("/tools/measure");
+                    }}
+                  />
                 </div>
               </motion.div>
             </div>
@@ -109,15 +122,21 @@ function QuickOption({
   icon: Icon,
   label,
   onClick,
+  wide,
 }: {
   icon: typeof Banknote;
   label: string;
   onClick: () => void;
+  /** Ô ngang chiếm trọn 1 hàng — dùng cho ô lẻ cuối lưới. */
+  wide?: boolean;
 }) {
   return (
     <button
       onClick={onClick}
-      className="flex flex-col items-center gap-2.5 rounded-2xl bg-surface-2 border border-border py-6 active:scale-[0.97] transition-transform"
+      className={cn(
+        "flex items-center rounded-2xl bg-surface-2 border border-border active:scale-[0.97] transition-transform",
+        wide ? "col-span-2 gap-3 px-4 py-3.5" : "flex-col gap-2.5 py-6"
+      )}
     >
       <div className="h-12 w-12 rounded-full bg-primary-light text-primary-dark flex items-center justify-center">
         <Icon size={22} />

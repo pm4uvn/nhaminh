@@ -63,6 +63,7 @@ export function ContractScanSheet({
   const [contractorName, setContractorName] = useState<string | null>(null);
   const [matchedContactId, setMatchedContactId] = useState<string | undefined>(undefined);
   const [installments, setInstallments] = useState<ScanInstallment[]>([]);
+  const [rawText, setRawText] = useState<string | null>(null);
 
   const reset = () => {
     setResult({});
@@ -71,6 +72,7 @@ export function ContractScanSheet({
     setMatchedContactId(undefined);
     setInstallments([]);
     setNeedsKey(false);
+    setRawText(null);
   };
 
   const handleClose = () => {
@@ -81,6 +83,7 @@ export function ContractScanSheet({
   const scanContract = async (file: File) => {
     setScanning(true);
     setNeedsKey(false);
+    setRawText(null);
     try {
       const dataUrl = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
@@ -104,6 +107,13 @@ export function ContractScanSheet({
       if (!data.ok) {
         if (data.code === "missing_key" || data.code === "invalid_key") setNeedsKey(true);
         notify.info(data.message ?? "Không đọc được hợp đồng này.");
+        return;
+      }
+
+      if (data.source === "offline" && typeof data.rawText === "string") {
+        setRawText(data.rawText);
+        setNeedsKey(true);
+        notify.info("Chưa có Gemini key nên chỉ đọc được chữ thô — xem bên dưới và nhập tay vào form.");
         return;
       }
 
@@ -229,6 +239,15 @@ export function ContractScanSheet({
           >
             <KeyRound size={15} /> Mở Cài đặt để thêm/sửa Gemini API key
           </Link>
+        )}
+
+        {rawText && (
+          <div>
+            <FieldLabel>Nội dung đọc được (chế độ miễn phí) — đọc và nhập tay vào form bên dưới</FieldLabel>
+            <pre className="whitespace-pre-wrap text-xs text-text-secondary bg-surface-2 rounded-xl p-3 max-h-64 overflow-y-auto">
+              {rawText}
+            </pre>
+          </div>
         )}
 
         {contractorName && (

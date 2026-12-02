@@ -50,11 +50,13 @@ export function PermitScanSheet({
   const [needsKey, setNeedsKey] = useState(false);
   const [result, setResult] = useState<Partial<Record<keyof PermitScanValues, string>>>({});
   const [selected, setSelected] = useState<Set<keyof PermitScanValues>>(new Set());
+  const [rawText, setRawText] = useState<string | null>(null);
 
   const reset = () => {
     setResult({});
     setSelected(new Set());
     setNeedsKey(false);
+    setRawText(null);
   };
 
   const handleClose = () => {
@@ -65,6 +67,7 @@ export function PermitScanSheet({
   const scanPermit = async (file: File) => {
     setScanning(true);
     setNeedsKey(false);
+    setRawText(null);
     try {
       const dataUrl = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
@@ -88,6 +91,13 @@ export function PermitScanSheet({
       if (!data.ok) {
         if (data.code === "missing_key" || data.code === "invalid_key") setNeedsKey(true);
         notify.info(data.message ?? "Không đọc được giấy phép này.");
+        return;
+      }
+
+      if (data.source === "offline" && typeof data.rawText === "string") {
+        setRawText(data.rawText);
+        setNeedsKey(true);
+        notify.info("Chưa có Gemini key nên chỉ đọc được chữ thô — xem bên dưới và nhập tay vào form.");
         return;
       }
 
@@ -180,6 +190,15 @@ export function PermitScanSheet({
           >
             <KeyRound size={15} /> Mở Cài đặt để thêm/sửa Gemini API key
           </Link>
+        )}
+
+        {rawText && (
+          <div>
+            <FieldLabel>Nội dung đọc được (chế độ miễn phí) — đọc và nhập tay vào form bên dưới</FieldLabel>
+            <pre className="whitespace-pre-wrap text-xs text-text-secondary bg-surface-2 rounded-xl p-3 max-h-64 overflow-y-auto">
+              {rawText}
+            </pre>
+          </div>
         )}
 
         {hasResult && (

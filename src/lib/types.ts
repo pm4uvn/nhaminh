@@ -56,6 +56,10 @@ export interface Expense {
   sepayTransactionId?: string;
   /** Chi phí phát sinh ngoài dự toán ban đầu — dùng để tổng hợp riêng trên dashboard Chi phí */
   isChangeOrder?: boolean;
+  /** Giai đoạn thi công gắn với khoản chi này, nếu có */
+  stageId?: string;
+  /** Việc cụ thể trong checklist của giai đoạn (stageId) mà khoản chi này phục vụ */
+  checklistItemId?: string;
 }
 
 export interface BankAccount {
@@ -111,6 +115,8 @@ export interface JournalEntry {
   issueStatus?: IssueStatus;
   issueHistory?: { date: string; status: IssueStatus; note?: string }[];
   comments?: JournalComment[];
+  pins?: PhotoPin[];
+  shapes?: PhotoShape[];
 }
 
 export interface JournalComment {
@@ -240,6 +246,19 @@ export interface PhotoPin {
   note?: string; // vd kích thước, khoảng cách tới mốc cố định
 }
 
+export type PhotoShapeType = "region" | "freehand" | "highlight";
+
+export interface PhotoShape {
+  id: string;
+  type: PhotoShapeType;
+  /** Toạ độ % (0-100) của container, cùng hệ với PhotoPin.
+   *  "region": đúng 2 điểm (góc kéo đầu/cuối) — vẽ khung chữ nhật bo góc.
+   *  "freehand"/"highlight": toàn bộ đường kéo tay, lấy mẫu điểm khi vẽ. */
+  points: { x: number; y: number }[];
+  label: string;
+  note?: string;
+}
+
 /** Loại phòng — dùng để đếm số lượng theo tầng trong Quy mô công trình */
 export type RoomKind =
   | "living"
@@ -277,6 +296,7 @@ export interface EvidenceRecord {
   photoUrl?: string;
   photoSeed?: string; // dùng khi chưa có ảnh thật (demo)
   pins: PhotoPin[];
+  shapes: PhotoShape[];
   date: string; // ISO date
   confirmedBy?: string;
 }

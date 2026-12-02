@@ -30,6 +30,7 @@ export function ExpenseFormSheet({
   const addExpense = useAppStore((s) => s.addExpense);
   const updateExpense = useAppStore((s) => s.updateExpense);
   const bankAccounts = useAppStore((s) => s.bankAccounts);
+  const stages = useAppStore((s) => s.stages);
   const geminiApiKey = useGeminiKeyStore((s) => s.apiKey);
   const geminiModel = useGeminiModelStore((s) => s.selectedModel);
 
@@ -40,6 +41,8 @@ export function ExpenseFormSheet({
   const [attachmentName, setAttachmentName] = useState<string | undefined>();
   const [bankAccountId, setBankAccountId] = useState<string | undefined>();
   const [isChangeOrder, setIsChangeOrder] = useState(false);
+  const [stageId, setStageId] = useState("");
+  const [checklistItemId, setChecklistItemId] = useState("");
   const [scanning, setScanning] = useState(false);
 
   useEffect(() => {
@@ -52,10 +55,13 @@ export function ExpenseFormSheet({
       setAttachmentName(editing?.attachmentName);
       setBankAccountId(editing?.bankAccountId);
       setIsChangeOrder(editing?.isChangeOrder ?? defaultChangeOrder ?? false);
+      setStageId(editing?.stageId ?? "");
+      setChecklistItemId(editing?.checklistItemId ?? "");
     }
   }, [open, editing, defaultChangeOrder]);
 
   const canSave = amount > 0 && description.trim().length > 0;
+  const selectedStageChecklist = stages.find((s) => s.id === stageId)?.checklist ?? [];
 
   const scanReceipt = async (file: File) => {
     setAttachmentName(file.name);
@@ -84,7 +90,11 @@ export function ExpenseFormSheet({
         if (data.description) {
           setDescription((prev) => (prev.trim() ? prev : data.description));
         }
-        notify.success("Đã tự động nhận diện số tiền từ hóa đơn — kiểm tra lại trước khi lưu nhé");
+        notify.success(
+          data.source === "offline"
+            ? "Đã đọc số tiền bằng chế độ miễn phí (không cần API key) — kiểm tra kỹ lại vì độ chính xác thấp hơn."
+            : "Đã tự động nhận diện số tiền từ hóa đơn — kiểm tra lại trước khi lưu nhé"
+        );
       } else if (data.message) {
         notify.info(data.message);
       }
@@ -106,10 +116,22 @@ export function ExpenseFormSheet({
         attachmentName,
         bankAccountId,
         isChangeOrder,
+        stageId: stageId || undefined,
+        checklistItemId: checklistItemId || undefined,
       });
       notify.success("Đã cập nhật khoản chi");
     } else {
-      addExpense({ amount, description, category, date, attachmentName, bankAccountId, isChangeOrder });
+      addExpense({
+        amount,
+        description,
+        category,
+        date,
+        attachmentName,
+        bankAccountId,
+        isChangeOrder,
+        stageId: stageId || undefined,
+        checklistItemId: checklistItemId || undefined,
+      });
       notify.success("Đã lưu khoản chi mới");
     }
     onClose();
@@ -157,6 +179,41 @@ export function ExpenseFormSheet({
             })}
           </div>
         </div>
+
+        {stages.length > 0 && (
+          <div>
+            <FieldLabel optional>Liên kết việc cần làm</FieldLabel>
+            <select
+              value={stageId}
+              onChange={(e) => {
+                setStageId(e.target.value);
+                setChecklistItemId(""); // đổi giai đoạn thì việc đã chọn (thuộc giai đoạn cũ) không còn hợp lệ
+              }}
+              className="w-full h-12 rounded-2xl bg-surface-2 border border-border px-4 text-[15px] focus:outline-none focus:ring-2 focus:ring-primary/40 mb-2"
+            >
+              <option value="">Không chọn giai đoạn</option>
+              {stages.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+            {selectedStageChecklist.length > 0 && (
+              <select
+                value={checklistItemId}
+                onChange={(e) => setChecklistItemId(e.target.value)}
+                className="w-full h-12 rounded-2xl bg-surface-2 border border-border px-4 text-[15px] focus:outline-none focus:ring-2 focus:ring-primary/40"
+              >
+                <option value="">Không chọn việc cần làm</option>
+                {selectedStageChecklist.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.title}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+        )}
 
         <label className="flex items-center gap-2.5 rounded-xl border border-border bg-surface px-3.5 py-3 text-sm">
           <input

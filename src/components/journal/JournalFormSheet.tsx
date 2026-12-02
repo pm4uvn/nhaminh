@@ -1,16 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Sheet } from "@/components/ui/Sheet";
 import { FieldLabel, Input, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { ImagePicker } from "@/components/ui/ImagePicker";
+import { PhotoAnnotationEditor } from "@/components/photo/PhotoAnnotationEditor";
 import { FloorRoomSelect } from "@/components/rooms/FloorRoomSelect";
 import { COMMON_AREA_PRESETS, JOURNAL_TYPES, journalTypeMeta } from "@/lib/meta";
 import { useAppStore } from "@/lib/store";
-import { JournalEntry, JournalEntryType } from "@/lib/types";
+import { JournalEntry, JournalEntryType, PhotoPin, PhotoShape } from "@/lib/types";
 import { floorRoomLabel } from "@/lib/room-plan";
 import { todayISO } from "@/lib/format";
 import { notify } from "@/lib/toast";
@@ -50,6 +51,27 @@ export function JournalFormSheet({
   const [roomId, setRoomId] = useState(editEntry?.roomId ?? "");
   const [area, setArea] = useState(editEntry?.area ?? "");
   const [photo, setPhoto] = useState<string | undefined>(editEntry?.photoUrl);
+  const [pins, setPins] = useState<PhotoPin[]>(editEntry?.pins ?? []);
+  const [shapes, setShapes] = useState<PhotoShape[]>(editEntry?.shapes ?? []);
+
+  // Sheet "Thêm nhật ký" dùng chung 1 instance (key="new") cho MỌI lần thêm
+  // mới — khác với sửa (key đổi theo editEntry.id nên tự remount) — nên phải
+  // tự reset khi mở lại, kẻo giữ nguyên ảnh/ghim/mô tả của lần thêm trước.
+  useEffect(() => {
+    if (open && !isEditing) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reset form về trống mỗi lần mở sheet thêm mới
+      setCaption("");
+      setType(defaultIssue ? "issue" : "update");
+      setStageId("");
+      setChecklistItemId("");
+      setRoomId("");
+      setArea("");
+      setPhoto(undefined);
+      setPins([]);
+      setShapes([]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ reset khi mở lại, không theo defaultIssue
+  }, [open, isEditing]);
 
   const canSave = caption.trim().length > 0;
   const selectedStageChecklist = stages.find((s) => s.id === stageId)?.checklist ?? [];
@@ -67,6 +89,8 @@ export function JournalFormSheet({
         roomId: roomId || undefined,
         photoUrl: photo,
         photoSeed: photo ? undefined : caption,
+        pins,
+        shapes,
         isIssue,
         issueStatus: isIssue ? (editEntry.issueStatus ?? "new") : undefined,
       });
@@ -84,6 +108,8 @@ export function JournalFormSheet({
       roomId: roomId || undefined,
       photoUrl: photo,
       photoSeed: photo ? undefined : caption,
+      pins,
+      shapes,
       isIssue,
       issueStatus: isIssue ? "new" : undefined,
       issueHistory: isIssue
@@ -103,7 +129,16 @@ export function JournalFormSheet({
       <div className="space-y-5 pt-1">
         <ImagePicker
           value={photo}
-          onChange={setPhoto}
+          onChange={(v) => {
+            setPhoto(v);
+            // Chỉ xóa đánh dấu khi ảnh bị gỡ hẳn — ImagePicker còn tự đóng dấu
+            // lại (watermark) mỗi khi đổi mô tả/khu vực, vẫn là CÙNG 1 ảnh nên
+            // không được xóa đánh dấu lúc đó.
+            if (!v) {
+              setPins([]);
+              setShapes([]);
+            }
+          }}
           label="Chụp hoặc chọn ảnh"
           extraLines={[
             ...(area ? [`Phòng: ${area}`] : []),
@@ -115,6 +150,20 @@ export function JournalFormSheet({
               : []),
           ]}
         />
+
+        {photo && (
+          <div>
+            <FieldLabel optional>Đánh dấu trên ảnh</FieldLabel>
+            <PhotoAnnotationEditor
+              photoUrl={photo}
+              pins={pins}
+              shapes={shapes}
+              onAddPin={(pin) => setPins((prev) => [...prev, pin])}
+              onAddShape={(shape) => setShapes((prev) => [...prev, shape])}
+              className="h-56"
+            />
+          </div>
+        )}
 
         <div>
           <FieldLabel>Mô tả</FieldLabel>

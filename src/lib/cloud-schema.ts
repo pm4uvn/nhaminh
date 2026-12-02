@@ -17,6 +17,7 @@ import {
   JourneyPhase,
   Material,
   PhotoPin,
+  PhotoShape,
   ProjectCharter,
   Room,
   Stage,
@@ -45,8 +46,11 @@ export const TABLES_IN_INSERT_ORDER = [
   "expenses",
   "journal_entries",
   "journal_issue_history",
+  "journal_pins",
+  "journal_shapes",
   "evidence_records",
   "evidence_pins",
+  "evidence_shapes",
   "contact_reviews",
   "contract_records",
   "contract_installments",
@@ -69,6 +73,40 @@ type RowsByTable = Record<(typeof TABLES_IN_INSERT_ORDER)[number], Row[]>;
 const d = (v: string | undefined | null) => v ?? null;
 const n = (v: number | undefined | null) => (v == null ? null : v);
 
+/** Gộp các dòng ghim (evidence_pins/journal_pins) theo cột khóa ngoại cha. */
+function groupPinsBy(rows: Row[] | undefined, foreignKey: string): Map<string, PhotoPin[]> {
+  const map = new Map<string, PhotoPin[]>();
+  (rows ?? []).forEach((p) => {
+    const list = map.get(p[foreignKey] as string) ?? [];
+    list.push({
+      id: p.id as string,
+      x: Number(p.x),
+      y: Number(p.y),
+      label: p.label as string,
+      note: (p.note as string) ?? undefined,
+    });
+    map.set(p[foreignKey] as string, list);
+  });
+  return map;
+}
+
+/** Gộp các dòng khoanh vùng/vẽ (evidence_shapes/journal_shapes) theo cột khóa ngoại cha. */
+function groupShapesBy(rows: Row[] | undefined, foreignKey: string): Map<string, PhotoShape[]> {
+  const map = new Map<string, PhotoShape[]>();
+  (rows ?? []).forEach((s) => {
+    const list = map.get(s[foreignKey] as string) ?? [];
+    list.push({
+      id: s.id as string,
+      type: s.type as PhotoShape["type"],
+      points: s.points as PhotoShape["points"],
+      label: s.label as string,
+      note: (s.note as string) ?? undefined,
+    });
+    map.set(s[foreignKey] as string, list);
+  });
+  return map;
+}
+
 /**
  * Tách AppState thành dữ liệu từng bảng (đã gắn user_id + home_id), theo
  * đúng thứ tự insert. `homeId` xác định dòng dữ liệu thuộc về NGÔI NHÀ nào
@@ -90,8 +128,11 @@ export function flattenAppState(state: AppState, userId: string, homeId: string)
     expenses: [],
     journal_entries: [],
     journal_issue_history: [],
+    journal_pins: [],
+    journal_shapes: [],
     evidence_records: [],
     evidence_pins: [],
+    evidence_shapes: [],
     contact_reviews: [],
     contract_records: [],
     contract_installments: [],
@@ -295,6 +336,8 @@ export function flattenAppState(state: AppState, userId: string, homeId: string)
       bank_account_id: d(e.bankAccountId),
       sepay_transaction_id: d(e.sepayTransactionId),
       is_change_order: !!e.isChangeOrder,
+      stage_id: d(e.stageId),
+      checklist_item_id: d(e.checklistItemId),
     })
   );
 
@@ -327,6 +370,30 @@ export function flattenAppState(state: AppState, userId: string, homeId: string)
         seq: i,
       })
     );
+    (j.pins ?? []).forEach((p) =>
+      out.journal_pins.push({
+        id: p.id,
+        journal_id: j.id,
+        user_id: userId,
+        home_id: homeId,
+        x: p.x,
+        y: p.y,
+        label: p.label,
+        note: d(p.note),
+      })
+    );
+    (j.shapes ?? []).forEach((s) =>
+      out.journal_shapes.push({
+        id: s.id,
+        journal_id: j.id,
+        user_id: userId,
+        home_id: homeId,
+        type: s.type,
+        points: s.points,
+        label: s.label,
+        note: d(s.note),
+      })
+    );
   });
 
   state.evidenceRecords.forEach((e) => {
@@ -351,6 +418,18 @@ export function flattenAppState(state: AppState, userId: string, homeId: string)
         y: p.y,
         label: p.label,
         note: d(p.note),
+      })
+    );
+    (e.shapes ?? []).forEach((s) =>
+      out.evidence_shapes.push({
+        id: s.id,
+        evidence_id: e.id,
+        user_id: userId,
+        home_id: homeId,
+        type: s.type,
+        points: s.points,
+        label: s.label,
+        note: d(s.note),
       })
     );
   });
@@ -746,6 +825,8 @@ export function reconstructAppState(rows: Partial<RowsByTable>): AppState {
     bankAccountId: (e.bank_account_id as string) ?? undefined,
     sepayTransactionId: (e.sepay_transaction_id as string) ?? undefined,
     isChangeOrder: (e.is_change_order as boolean) ?? undefined,
+    stageId: (e.stage_id as string) ?? undefined,
+    checklistItemId: (e.checklist_item_id as string) ?? undefined,
   }));
 
   const issueHistoryByJournal = new Map<
@@ -764,6 +845,8 @@ export function reconstructAppState(rows: Partial<RowsByTable>): AppState {
       });
       issueHistoryByJournal.set(h.journal_id as string, list);
     });
+  const pinsByJournal = groupPinsBy(rows.journal_pins, "journal_id");
+  const shapesByJournal = groupShapesBy(rows.journal_shapes, "journal_id");
   const journal: JournalEntry[] = (rows.journal_entries ?? []).map((j) => ({
     id: j.id as string,
     date: j.date as string,
@@ -779,20 +862,12 @@ export function reconstructAppState(rows: Partial<RowsByTable>): AppState {
     issueStatus: (j.issue_status as JournalEntry["issueStatus"]) ?? undefined,
     issueHistory: issueHistoryByJournal.get(j.id as string) ?? undefined,
     comments: (j.comments as JournalEntry["comments"]) ?? undefined,
+    pins: pinsByJournal.get(j.id as string) ?? [],
+    shapes: shapesByJournal.get(j.id as string) ?? [],
   }));
 
-  const pinsByEvidence = new Map<string, PhotoPin[]>();
-  (rows.evidence_pins ?? []).forEach((p) => {
-    const list = pinsByEvidence.get(p.evidence_id as string) ?? [];
-    list.push({
-      id: p.id as string,
-      x: Number(p.x),
-      y: Number(p.y),
-      label: p.label as string,
-      note: (p.note as string) ?? undefined,
-    });
-    pinsByEvidence.set(p.evidence_id as string, list);
-  });
+  const pinsByEvidence = groupPinsBy(rows.evidence_pins, "evidence_id");
+  const shapesByEvidence = groupShapesBy(rows.evidence_shapes, "evidence_id");
   const evidenceRecords: EvidenceRecord[] = (rows.evidence_records ?? []).map((e) => ({
     id: e.id as string,
     roomId: e.room_id as string,
@@ -802,6 +877,7 @@ export function reconstructAppState(rows: Partial<RowsByTable>): AppState {
     date: e.date as string,
     confirmedBy: (e.confirmed_by as string) ?? undefined,
     pins: pinsByEvidence.get(e.id as string) ?? [],
+    shapes: shapesByEvidence.get(e.id as string) ?? [],
   }));
 
   const installmentsByContract = new Map<string, ContractInstallment[]>();
